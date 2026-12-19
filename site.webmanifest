@@ -1,0 +1,21 @@
+{
+  "name": "LuckyGameTools",
+  "short_name": "LuckyGameTools",
+  "description": "Free Steam utility tools, SteamID converters, and technical guides.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1b2838",
+  "icons": [
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

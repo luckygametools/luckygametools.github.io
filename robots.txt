@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /openspec/
+Disallow: /assets/characters/_candidates/
+Disallow: /data/steam-game-aliases/search/all.json
+Disallow: /design-preview.html
 
 Sitemap: https://luckygametools.github.io/sitemap.xml

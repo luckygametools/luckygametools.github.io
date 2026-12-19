@@ -116,6 +116,7 @@ body {
   min-height: 100vh;
   color: var(--text-primary);
   overflow-x: hidden;
+  overflow-x: clip;
   padding-top: 70px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -150,8 +151,14 @@ body::before {
 }
 
 /* Layout */
-html, body {
-  height: 100%;
+html {
+  min-height: 100%;
+  height: auto;
+}
+
+body {
+  min-height: 100vh;
+  height: auto;
 }
 
 .wrapper {
@@ -3922,12 +3929,27 @@ td .lgt-icon {
   border-radius: 8px;
   background: rgba(5, 12, 18, 0.34);
   overflow: hidden;
+  transition: opacity 0.2s ease;
 }
 
 .lgt-ad-slot--tool {
   width: min(100%, 728px);
   min-height: 250px;
-  margin-top: 24px;
+  margin-top: 28px;
+}
+
+.lgt-ad-slot--multiplex {
+  width: min(100%, 1080px);
+  min-height: 300px;
+}
+
+.lgt-ad-slot--collapsed,
+.lgt-ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
 }
 
 .lgt-ad-label {
@@ -3937,11 +3959,90 @@ td .lgt-icon {
   font-size: 11px;
   line-height: 1;
   text-align: center;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .lgt-ad-slot .adsbygoogle {
   min-height: 240px;
+}
+
+/* Internal discovery strip: boosts Pages/Session & Vignette ad transitions */
+.lgt-discovery-strip {
+  position: relative;
+  z-index: 10;
+  margin: 32px auto 24px;
+  padding: 20px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(102, 192, 244, 0.18);
+  background: rgba(16, 26, 39, 0.72);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.lgt-discovery-heading {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #e6eef6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lgt-discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.lgt-discovery-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(102, 192, 244, 0.16);
+  background: rgba(27, 40, 56, 0.78);
+  color: #e6eef6;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.lgt-discovery-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(102, 192, 244, 0.55);
+  background: rgba(34, 53, 74, 0.92);
+}
+
+.lgt-discovery-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #66c0f4;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lgt-discovery-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.lgt-footer-legal {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: rgba(199, 213, 224, 0.78);
+}
+
+.lgt-footer-legal a {
+  color: #99ccff;
+  text-decoration: none;
+  margin: 0 6px;
+}
+
+.lgt-footer-legal a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 768px) {
@@ -3953,5 +4054,14 @@ td .lgt-icon {
 
   .lgt-ad-slot .adsbygoogle {
     min-height: 210px;
+  }
+
+  .lgt-discovery-strip {
+    margin: 24px auto 18px;
+    padding: 16px;
+  }
+
+  .lgt-discovery-grid {
+    grid-template-columns: 1fr;
   }
 }

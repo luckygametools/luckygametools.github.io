@@ -16,24 +16,44 @@ const friendLinks = [
 ];
 
 const adsenseClient = "ca-pub-7261994485465423";
+// Paste your Google AdSense Ad Unit Slot IDs below (Display / In-article / Multiplex) to activate
+// high-viewability manual placements alongside Auto Ads. Empty slots remain safely inactive.
 const manualAdSlots = Object.assign({
-  contentTop: "",
-  contentMid: "",
-  contentBottom: "",
-  toolBottom: ""
+  contentTop: "",       // Responsive Display / In-article after 1st safe section
+  contentMid: "",       // Responsive Display / In-article mid-page (lazy-loaded on scroll)
+  contentBottom: "",    // Responsive Display before footer (lazy-loaded on scroll)
+  toolBottom: "",       // Responsive Display below tool output, spaced away from inputs
+  multiplexBottom: ""   // Multiplex (autorelaxed) grid before footer (lazy-loaded on scroll)
 }, window.LGT_AD_SLOTS || {});
+
+const AD_BLOCKED_PATH_PATTERN = /(?:^|\/)(?:patches(?:_en|_zh)?|privacy(?:_en|_zh)?|activety(?:_en|_zh)?|design-preview)\.html$/i;
 
 const customFontFamily = "\"NanoDyongChyangSong CN 24\"";
 
+function getSiteRootPrefix() {
+  const path = location.pathname.replace(/\\/g, "/");
+  return /\/(?:guides|features|tools)\//i.test(path) ? "../" : "";
+}
+
+function isZhPage() {
+  const htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+  const path = location.pathname.toLowerCase();
+  return htmlLang.startsWith("zh") || /_zh\.html$|devlog\.html$/i.test(path);
+}
+
 function isAdDisabledPage() {
-  if (document.documentElement.dataset.lgtAds === "on") {
-    return false;
+  if (AD_BLOCKED_PATH_PATTERN.test(location.pathname)) {
+    return true;
   }
 
   const robotsMeta = document.querySelector("meta[name='robots']");
   const robotsContent = robotsMeta ? robotsMeta.getAttribute("content") || "" : "";
 
-  return document.documentElement.dataset.lgtAds === "off" || /\bnoindex\b/i.test(robotsContent);
+  if (document.documentElement.dataset.lgtAds === "off" || /\bnoindex\b/i.test(robotsContent)) {
+    return true;
+  }
+
+  return false;
 }
 
 function runAfterFirstPaint(callback, timeout, delay) {
@@ -516,28 +536,34 @@ function loadAdSense() {
   document.head.appendChild(script);
 }
 
-function createManualAd(slotName, className) {
+function createManualAd(slotName, className, options) {
   const slot = manualAdSlots[slotName];
 
   if (!slot) {
     return null;
   }
 
+  const opts = options || {};
+  const format = opts.format || "auto";
   const wrapper = document.createElement("aside");
   wrapper.className = `lgt-ad-slot ${className || ""}`.trim();
-  wrapper.setAttribute("aria-label", "Advertisements");
+  wrapper.setAttribute("aria-label", "Advertisement");
+  wrapper.dataset.lgtSlotName = slotName;
 
   const label = document.createElement("span");
   label.className = "lgt-ad-label";
-  label.textContent = "Advertisements";
+  label.textContent = isZhPage() ? "廣告" : "Advertisement";
 
   const ad = document.createElement("ins");
   ad.className = "adsbygoogle";
   ad.style.display = "block";
   ad.dataset.adClient = adsenseClient;
   ad.dataset.adSlot = slot;
-  ad.dataset.adFormat = "auto";
-  ad.dataset.fullWidthResponsive = "true";
+  ad.dataset.adFormat = format;
+
+  if (format === "auto") {
+    ad.dataset.fullWidthResponsive = "true";
+  }
 
   wrapper.appendChild(label);
   wrapper.appendChild(ad);
@@ -545,10 +571,30 @@ function createManualAd(slotName, className) {
   return wrapper;
 }
 
-function pushManualAd(wrapper) {
-  if (!wrapper) {
+function watchAdFillStatus(wrapper) {
+  const ins = wrapper && wrapper.querySelector("ins.adsbygoogle");
+  if (!ins || !("MutationObserver" in window)) {
     return;
   }
+
+  const checkStatus = () => {
+    if (ins.getAttribute("data-ad-status") === "unfilled") {
+      wrapper.classList.add("lgt-ad-slot--collapsed");
+    }
+  };
+
+  const observer = new MutationObserver(checkStatus);
+  observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+  checkStatus();
+}
+
+function pushManualAd(wrapper) {
+  if (!wrapper || wrapper.dataset.lgtPushed === "true") {
+    return;
+  }
+
+  wrapper.dataset.lgtPushed = "true";
+  watchAdFillStatus(wrapper);
 
   try {
     (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -557,14 +603,44 @@ function pushManualAd(wrapper) {
   }
 }
 
-function insertAdAfter(target, ad) {
+function scheduleManualAdPush(wrapper, lazy) {
+  if (!wrapper) {
+    return;
+  }
+
+  if (!lazy || !("IntersectionObserver" in window)) {
+    pushManualAd(wrapper);
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observer.disconnect();
+      pushManualAd(wrapper);
+    }
+  }, { rootMargin: "350px 0px" });
+
+  observer.observe(wrapper);
+}
+
+function insertAdAfter(target, ad, lazy) {
   if (!target || !ad || ad.dataset.lgtInserted === "true") {
     return;
   }
 
   target.insertAdjacentElement("afterend", ad);
   ad.dataset.lgtInserted = "true";
-  pushManualAd(ad);
+  scheduleManualAdPush(ad, lazy);
+}
+
+function insertAdBefore(target, ad, lazy) {
+  if (!target || !ad || ad.dataset.lgtInserted === "true") {
+    return;
+  }
+
+  target.insertAdjacentElement("beforebegin", ad);
+  ad.dataset.lgtInserted = "true";
+  scheduleManualAdPush(ad, lazy);
 }
 
 function initManualAdSlots() {
@@ -594,36 +670,221 @@ function initManualAdSlots() {
 
   if (isToolPage) {
     const toolAnchor = container.querySelector(".main-grid, .info, .card:last-child") || container.lastElementChild;
-    insertAdAfter(toolAnchor, createManualAd("toolBottom", "lgt-ad-slot--tool"));
+    insertAdAfter(toolAnchor, createManualAd("toolBottom", "lgt-ad-slot--tool"), false);
     return;
   }
 
   const sections = Array.from(container.querySelectorAll(":scope > .section, :scope > .download-section"));
-  const firstSafeSection = sections.find(section => !section.classList.contains("download-section"));
-  const midSafeSection = sections.find((section, index) => index >= 2 && !section.classList.contains("download-section"));
-  const lastSafeSection = [...sections].reverse().find(section => !section.classList.contains("download-section"));
+  const safeSections = sections.filter(section => !section.classList.contains("download-section"));
 
-  insertAdAfter(firstSafeSection, createManualAd("contentTop", "lgt-ad-slot--content"));
+  const firstSafeSection = safeSections[0];
+  const midIndex = safeSections.length >= 4 ? Math.floor(safeSections.length / 2) : -1;
+  const midSafeSection = midIndex > 0 ? safeSections[midIndex] : null;
+  const lastSafeSection = safeSections.length >= 3 ? safeSections[safeSections.length - 1] : null;
+
+  insertAdAfter(firstSafeSection, createManualAd("contentTop", "lgt-ad-slot--content"), false);
 
   if (midSafeSection && midSafeSection !== firstSafeSection && midSafeSection !== lastSafeSection) {
-    insertAdAfter(midSafeSection, createManualAd("contentMid", "lgt-ad-slot--content"));
+    insertAdAfter(midSafeSection, createManualAd("contentMid", "lgt-ad-slot--content"), true);
   }
 
   if (lastSafeSection && lastSafeSection !== firstSafeSection && lastSafeSection !== midSafeSection) {
-    insertAdAfter(lastSafeSection, createManualAd("contentBottom", "lgt-ad-slot--content"));
+    insertAdAfter(lastSafeSection, createManualAd("contentBottom", "lgt-ad-slot--content"), true);
   }
+
+  const footer = container.querySelector("footer") || document.querySelector("footer");
+  if (footer && manualAdSlots.multiplexBottom) {
+    insertAdBefore(
+      footer,
+      createManualAd("multiplexBottom", "lgt-ad-slot--multiplex", { format: "autorelaxed" }),
+      true
+    );
+  }
+}
+
+function initLegalFooter() {
+  const path = location.pathname.replace(/\\/g, "/");
+  if (/(?:^|\/)(?:activety(?:_en|_zh)?|design-preview)\.html$/i.test(path)) {
+    return;
+  }
+
+  const prefix = getSiteRootPrefix();
+  const zh = isZhPage();
+  const privacyHref = `${prefix}${zh ? "privacy_zh.html" : "privacy_en.html"}`;
+  const homeHref = `${prefix}${zh ? "README_zh.html" : "README_en.html"}`;
+  const guidesHref = `${prefix}${zh ? "guides/index_zh.html" : "guides/index_en.html"}`;
+  const toolsHref = `${prefix}${zh ? "tools/index_zh.html" : "tools/index_en.html"}`;
+
+  let footer = document.querySelector("footer");
+  if (!footer) {
+    const host = document.querySelector(".container.content, .main-content .container, body > .container") || document.body;
+    footer = document.createElement("footer");
+    footer.style.textAlign = "center";
+    footer.style.marginTop = "32px";
+    footer.style.padding = "16px 0 8px";
+    footer.style.color = "rgba(199, 213, 224, 0.78)";
+    const copy = document.createElement("p");
+    copy.textContent = "© 2024-2026 LuckyGameTools";
+    footer.appendChild(copy);
+    host.appendChild(footer);
+  }
+
+  if (footer.querySelector(".lgt-footer-legal") || footer.querySelector("a[href*='privacy_']")) {
+    return;
+  }
+
+  const legal = document.createElement("div");
+  legal.className = "lgt-footer-legal";
+
+  const links = [
+    { href: homeHref, text: zh ? "首頁" : "Home" },
+    { href: guidesHref, text: zh ? "資料庫" : "Guides" },
+    { href: toolsHref, text: zh ? "工具箱" : "Tools" },
+    { href: privacyHref, text: zh ? "隱私權政策" : "Privacy Policy" }
+  ];
+
+  links.forEach((item, index) => {
+    if (index > 0) {
+      legal.appendChild(document.createTextNode("·"));
+    }
+    const a = document.createElement("a");
+    a.href = item.href;
+    a.textContent = item.text;
+    legal.appendChild(a);
+  });
+
+  footer.appendChild(legal);
+}
+
+function initDiscoveryStrip() {
+  if (isAdDisabledPage()) {
+    return;
+  }
+
+  const container = document.querySelector(".container.content, .main-content .container, body > .container");
+  if (!container || container.querySelector(".lgt-discovery-strip")) {
+    return;
+  }
+
+  const prefix = getSiteRootPrefix();
+  const zh = isZhPage();
+  const currentPath = location.pathname.replace(/\\/g, "/").toLowerCase();
+
+  const pool = zh
+    ? [
+        { path: "tools/steamid_zh.html", tag: "線上工具", title: "SteamID 查詢與多格式轉換" },
+        { path: "tools/steamid32-64_zh.html", tag: "線上工具", title: "SteamID64 / SteamID32 互轉" },
+        { path: "guides/what-is-denuvo_zh.html", tag: "知識指南", title: "什麼是 D加密（Denuvo）？" },
+        { path: "guides/what-is-steam-appid_zh.html", tag: "知識指南", title: "什麼是 Steam AppID？" },
+        { path: "guides/what-is-steamid_zh.html", tag: "知識指南", title: "什麼是 SteamID 與 64/32 差異？" },
+        { path: "guides/what-is-480-online_zh.html", tag: "知識指南", title: "什麼是 480（SpaceWar）聯機？" },
+        { path: "qa_zh.html", tag: "常見問題", title: "LuckyGameTools 完整 FAQ 排查" }
+      ]
+    : [
+        { path: "tools/steamid_en.html", tag: "Online Tool", title: "SteamID Lookup & Converter" },
+        { path: "tools/steamid32-64_en.html", tag: "Online Tool", title: "SteamID64 / AccountID Converter" },
+        { path: "guides/what-is-denuvo_en.html", tag: "Guide", title: "What Is Denuvo Startup Protection?" },
+        { path: "guides/what-is-steam-appid_en.html", tag: "Guide", title: "What Is a Steam AppID?" },
+        { path: "guides/what-is-steamid_en.html", tag: "Guide", title: "What Is a SteamID (64 vs 32)?" },
+        { path: "guides/what-is-480-online_en.html", tag: "Guide", title: "What Is 480 (SpaceWar) Online?" },
+        { path: "qa_en.html", tag: "FAQ", title: "LuckyGameTools Troubleshooting FAQ" }
+      ];
+
+  const items = pool.filter(item => !currentPath.endsWith("/" + item.path.toLowerCase())).slice(0, 4);
+  if (!items.length) {
+    return;
+  }
+
+  const nav = document.createElement("nav");
+  nav.className = "lgt-discovery-strip";
+  nav.setAttribute("aria-label", zh ? "熱門指南與線上工具" : "Popular Guides & Online Tools");
+
+  const heading = document.createElement("div");
+  heading.className = "lgt-discovery-heading";
+  heading.textContent = zh ? "熱門指南與線上工具" : "Popular Guides & Online Tools";
+  nav.appendChild(heading);
+
+  const grid = document.createElement("div");
+  grid.className = "lgt-discovery-grid";
+
+  items.forEach(item => {
+    const a = document.createElement("a");
+    a.className = "lgt-discovery-card";
+    a.href = `${prefix}${item.path}`;
+    a.dataset.lgtDiscovery = item.path;
+
+    const tag = document.createElement("span");
+    tag.className = "lgt-discovery-tag";
+    tag.textContent = item.tag;
+
+    const title = document.createElement("span");
+    title.className = "lgt-discovery-title";
+    title.textContent = item.title;
+
+    a.appendChild(tag);
+    a.appendChild(title);
+    grid.appendChild(a);
+  });
+
+  nav.appendChild(grid);
+
+  const footer = container.querySelector("footer");
+  if (footer) {
+    footer.insertAdjacentElement("beforebegin", nav);
+  } else {
+    container.appendChild(nav);
+  }
+}
+
+function initEngagementTracking() {
+  if (typeof window.gtag !== "function") {
+    return;
+  }
+
+  const fired = { 50: false, 90: false };
+  const onScroll = () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (docHeight <= 200) {
+      return;
+    }
+    const pct = (window.scrollY / docHeight) * 100;
+    if (!fired[50] && pct >= 50) {
+      fired[50] = true;
+      window.gtag("event", "lgt_scroll_depth", { percent: 50, page_path: location.pathname });
+    }
+    if (!fired[90] && pct >= 90) {
+      fired[90] = true;
+      window.gtag("event", "lgt_scroll_depth", { percent: 90, page_path: location.pathname });
+      window.removeEventListener("scroll", onScroll);
+    }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  document.addEventListener("click", event => {
+    const card = event.target && event.target.closest ? event.target.closest("a.lgt-discovery-card") : null;
+    if (card) {
+      window.gtag("event", "lgt_discovery_click", {
+        target_path: card.dataset.lgtDiscovery || card.getAttribute("href"),
+        source_path: location.pathname
+      });
+    }
+  });
 }
 
 document.addEventListener("DOMContentLoaded", function() {
   initDownloadLinks();
   initImageModal();
+  initLegalFooter();
   initFriendLinks();
+  initDiscoveryStrip();
   initNavbar();
   initGoogleTranslateBannerOffset();
   initScrollPerformanceMode();
+  initEngagementTracking();
 });
 
 runAfterFirstPaint(initDeferredFont, 1800);
 runAfterFirstPaint(initAnimatedBackground, 1200, 700);
-runAfterFirstPaint(loadAdSense, 3200, 1600);
-runAfterFirstPaint(initManualAdSlots, 3600, 2000);
+runAfterFirstPaint(loadAdSense, 900, 300);
+runAfterFirstPaint(initManualAdSlots, 1100, 450);

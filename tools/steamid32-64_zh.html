@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SteamID 互轉小工具</title>
+    <title>SteamID64 與 SteamID32（AccountID）線上互轉工具 - LuckyGameTools</title>
     <meta name="description" content="輕量 SteamID 互轉工具，支援 SteamID64 與 SteamID32 AccountID，在瀏覽器中使用 BigInt 精準計算，適合 Steam 清单/清單與入库/入庫輔助查詢。">
     <meta name="keywords" content="steam,luckygametools,SteamID,SteamID64,SteamID32,AccountID,steam清单,Steam清單,steam入库,Steam入庫,转换工具,轉換工具">
     <!-- SEO metadata -->
@@ -18,12 +18,12 @@
     <meta property="og:title" content="SteamID 轉換器 - SteamID64 與 AccountID 工具">
     <meta property="og:description" content="輕量 SteamID 互轉工具，支援 SteamID64 與 SteamID32 AccountID，在瀏覽器中使用 BigInt 精準計算，適合 Steam 清单/清單與入库/入庫輔助查詢。">
     <meta property="og:url" content="https://luckygametools.github.io/tools/steamid32-64_zh.html">
-    <meta property="og:image" content="https://luckygametools.github.io/background.jpg">
+    <meta property="og:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SteamID 轉換器 - SteamID64 與 AccountID 工具">
     <meta name="twitter:description" content="輕量 SteamID 互轉工具，支援 SteamID64 與 SteamID32 AccountID，在瀏覽器中使用 BigInt 精準計算，適合 Steam 清单/清單與入库/入庫輔助查詢。">
-    <meta name="twitter:image" content="https://luckygametools.github.io/background.jpg">
+    <meta name="twitter:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -54,7 +54,13 @@
     <!-- /SEO metadata -->
 
     
-    <link rel="stylesheet" href="../styles.css?v=20260524-duel-split">
+    <meta name="theme-color" content="#1b2838">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../styles.css?v=20261219-adsense">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+    <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+    <link rel="dns-prefetch" href="https://tpc.googlesyndication.com">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7261994485465423" crossorigin="anonymous"></script>
 <style>
         :root {
@@ -67,10 +73,13 @@
             background-color: var(--primary-color);
             color: var(--text-color);
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
+            height: auto;
             margin: 0;
+            padding: 96px 16px 40px;
+            box-sizing: border-box;
         }
         .container {
             background: rgba(42, 71, 94, 0.88);
@@ -81,7 +90,7 @@
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
             width: 100%;
-            max-width: 500px;
+            max-width: 720px;
         }
         h1 { text-align: center; color: var(--accent-color); margin-top: 0; }
         .input-group { margin-bottom: 1.5rem; }
@@ -108,6 +117,14 @@
         }
         .footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: #556772; }
     </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9897WHQ9FH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9897WHQ9FH');
+    </script>
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -201,6 +218,6 @@
     }
 </script>
 
-    <script src="../script.js?v=20260524-duel-split"></script>
+    <script src="../script.js?v=20261219-adsense"></script>
 </body>
 </html>

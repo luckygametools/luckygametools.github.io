@@ -39,3 +39,5 @@ https://luckygametools.github.io/guides/what-is-steam-appid_en.html
 https://luckygametools.github.io/guides/what-is-steam-appid_zh.html
 https://luckygametools.github.io/guides/what-is-steamid_en.html
 https://luckygametools.github.io/guides/what-is-steamid_zh.html
+https://luckygametools.github.io/privacy_en.html
+https://luckygametools.github.io/privacy_zh.html

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="lgt-duel-visual">
+<html lang="zh-TW" class="lgt-duel-visual" data-lgt-ads="off">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,12 +17,12 @@
     <meta property="og:title" content="SteamID 轉換器 - SteamID64 與 AccountID 工具">
     <meta property="og:description" content="輕量 SteamID 互轉工具，支援 SteamID64 與 SteamID32 AccountID，在瀏覽器中使用 BigInt 精準計算。">
     <meta property="og:url" content="https://luckygametools.github.io/tools/steamid32-64_zh.html">
-    <meta property="og:image" content="https://luckygametools.github.io/background.jpg">
+    <meta property="og:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SteamID 轉換器 - SteamID64 與 AccountID 工具">
     <meta name="twitter:description" content="輕量 SteamID 互轉工具，支援 SteamID64 與 SteamID32 AccountID，在瀏覽器中使用 BigInt 精準計算。">
-    <meta name="twitter:image" content="https://luckygametools.github.io/background.jpg">
+    <meta name="twitter:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -53,8 +53,10 @@
     <!-- /SEO metadata -->
 
     
-    <link rel="stylesheet" href="../styles.css?v=20260524-duel-split">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7261994485465423" crossorigin="anonymous"></script>
+    <meta name="theme-color" content="#1b2838">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../styles.css?v=20261219-adsense">
 <style>
         :root {
             --primary-color: #1b2838;
@@ -66,10 +68,13 @@
             background-color: var(--primary-color);
             color: var(--text-color);
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
+            height: auto;
             margin: 0;
+            padding: 96px 16px 40px;
+            box-sizing: border-box;
         }
         .container {
             background: rgba(42, 71, 94, 0.88);
@@ -80,7 +85,7 @@
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
             width: 100%;
-            max-width: 500px;
+            max-width: 720px;
         }
         h1 { text-align: center; color: var(--accent-color); margin-top: 0; }
         .input-group { margin-bottom: 1.5rem; }
@@ -107,6 +112,14 @@
         }
         .footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: #556772; }
     </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9897WHQ9FH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9897WHQ9FH');
+    </script>
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -200,6 +213,6 @@
     }
 </script>
 
-    <script src="../script.js?v=20260524-duel-split"></script>
+    <script src="../script.js?v=20261219-adsense"></script>
 </body>
 </html>

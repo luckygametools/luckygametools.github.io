@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-US" class="lgt-font-deferred lgt-duel-visual">
+<html lang="en-US" class="lgt-duel-visual" data-lgt-ads="off">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,12 +18,12 @@
     <meta property="og:title" content="LuckyGameTools Game Library Updates">
     <meta property="og:description" content="LuckyGameTools game library update page with supported Steam game additions, update notes, and game status information.">
     <meta property="og:url" content="https://luckygametools.github.io/game_update_en.html">
-    <meta property="og:image" content="https://luckygametools.github.io/background.jpg">
+    <meta property="og:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="LuckyGameTools Game Library Updates">
     <meta name="twitter:description" content="LuckyGameTools game library update page with supported Steam game additions, update notes, and game status information.">
-    <meta name="twitter:image" content="https://luckygametools.github.io/background.jpg">
+    <meta name="twitter:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -51,21 +51,10 @@
     <!-- /SEO metadata -->
 
 <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
-    <link rel="stylesheet" href="styles.css?v=20260524-duel-split">
-    <link rel="preload" as="style" crossorigin fetchpriority="low"
-        href="https://fontsapi.zeoseven.com/532/main/result.css"
-        onload="this.rel='stylesheet'"
-        onerror="this.href='https://fontsapi-storage.zeoseven.com/532/main/result.css'" />
-    <noscript>
-        <link rel="stylesheet" href="https://fontsapi.zeoseven.com/532/main/result.css" />
-    </noscript>
-	<style>
-	    body {
-	        font-family: "NanoDyongChyangSong CN 24";
-	        font-weight: normal;
-	    }
-	</style>
-	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7261994485465423" crossorigin="anonymous"></script>
+    <meta name="theme-color" content="#1b2838">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="stylesheet" href="styles.css?v=20261219-adsense">
 
 	<!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9897WHQ9FH"></script>
@@ -145,10 +134,11 @@
         <footer style="text-align: center; margin-top: 50px; color: rgba(255,255,255,0.8);">
             <p>© 2025 LuckyGameTools - Game resources are updated daily, and many games are full of DLC deluxe versions</p>
             <p style="margin-top: 10px;">If you have any other questions, please provide feedback to the author or do it yourself Google/AI query</p>
+            <div class="lgt-footer-legal"><a href="privacy_en.html">Privacy Policy &amp; Disclaimer</a> · <a href="privacy_zh.html">隱私權政策</a></div>
         </footer>
     </div>
     <script src="twallpaper.js"></script>
-    <script src="script.js?v=20260524-duel-split"></script>
+    <script src="script.js?v=20261219-adsense"></script>
 
     <script type="text/javascript">
 		const gitSteamDBUrl="https://raw.githubusercontent.com/luckygametools/steam-cfg/refs/heads/main/output/steamdb2_dir_times.json"
@@ -179,7 +169,7 @@
 
 				  const row = `
 					<tr>
-					  <td><img alt="LuckyGameTools image" decoding="async" loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${item.directory}/capsule_184x69.jpg"></td>
+					  <td><img width="184" height="69" alt="LuckyGameTools image" decoding="async" loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${item.directory}/capsule_184x69.jpg"></td>
 					  <td><a href="https://steamdb.info/app/${item.directory}" target="_blank" rel="noopener noreferrer" class="no-underline">${item.directory}</a></td>
 					  <td>${displayTime}</td>
 					  <td class="${typeClass}">${typeLabel}</td>

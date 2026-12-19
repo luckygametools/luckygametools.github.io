@@ -18,12 +18,12 @@
     <meta property="og:title" content="LuckyGameTools 遊戲庫更新 - Steam 入库清单与游戏支持">
     <meta property="og:description" content="LuckyGameTools 遊戲庫新增與更新頁，整理 Steam 入库/入庫、游戏清单/遊戲清單、支援遊戲、更新狀態與遊戲庫資訊。">
     <meta property="og:url" content="https://luckygametools.github.io/game_update_zh.html">
-    <meta property="og:image" content="https://luckygametools.github.io/background.jpg">
+    <meta property="og:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="LuckyGameTools 遊戲庫更新 - Steam 入库清单与游戏支持">
     <meta name="twitter:description" content="LuckyGameTools 遊戲庫新增與更新頁，整理 Steam 入库/入庫、游戏清单/遊戲清單、支援遊戲、更新狀態與遊戲庫資訊。">
-    <meta name="twitter:image" content="https://luckygametools.github.io/background.jpg">
+    <meta name="twitter:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -51,9 +51,12 @@
     <!-- /SEO metadata -->
 
 <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
-    <link rel="preload" as="image" href="assets/df_eve.avif" type="image/avif" media="(min-width: 1440px) and (min-height: 641px)" fetchpriority="high">
-    <link rel="preload" as="image" href="games.svg" type="image/svg+xml" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css?v=20260618-appid-title">
+    <meta name="theme-color" content="#1b2838">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" as="image" href="assets/df_eve.avif" type="image/avif" media="(min-width: 1440px) and (min-height: 641px)" fetchpriority="low">
+    <link rel="preload" as="image" href="games.svg" type="image/svg+xml" fetchpriority="low">
+    <link rel="stylesheet" href="styles.css?v=20261219-adsense">
     <link rel="preload" as="style" crossorigin fetchpriority="low"
         href="https://fontsapi.zeoseven.com/532/main/result.css"
         onload="this.rel='stylesheet'"
@@ -75,6 +78,10 @@
       gtag('js', new Date());
       gtag('config', 'G-9897WHQ9FH');
     </script>
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+    <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+    <link rel="dns-prefetch" href="https://tpc.googlesyndication.com">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7261994485465423" crossorigin="anonymous"></script>
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -179,10 +186,11 @@
         <footer style="text-align: center; margin-top: 50px; color: rgba(255,255,255,0.8);">
             <p>© 2025 LuckyGameTools - Game resources are updated daily, and many games are full of DLC deluxe versions</p>
             <p style="margin-top: 10px;">如果還有其他問題，請向作者反饋，或自行使用 Google / AI 查詢</p>
+            <div class="lgt-footer-legal"><a href="privacy_zh.html">隱私權政策與免責聲明</a> · <a href="privacy_en.html">Privacy Policy</a></div>
         </footer>
     </div>
     <script src="twallpaper.js"></script>
-    <script src="script.js?v=20260524-duel-split"></script>
+    <script src="script.js?v=20261219-adsense"></script>
 
 	<script type="text/javascript">
 		const gitSteamDBUrl = "https://raw.githubusercontent.com/luckygametools/steam-cfg/refs/heads/main/output/steamdb2_dir_times.json";
@@ -506,7 +514,7 @@
 
 				return [
 					'<article class="appid-search-result">',
-					'<img class="appid-search-cover" alt="" decoding="async" loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/' + appid + '/capsule_184x69.jpg">',
+					'<img width="184" height="69" class="appid-search-cover" alt="" decoding="async" loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/' + appid + '/capsule_184x69.jpg">',
 					'<div class="appid-search-meta">',
 					'<div class="appid-search-name">' + name + '</div>',
 					matchedMarkup,
@@ -682,7 +690,7 @@
 			const imageLoading = index < 4 ? 'eager' : 'lazy';
 
 			row.innerHTML = [
-				'<td><img alt="LuckyGameTools image" decoding="async" loading="' + imageLoading + '" fetchpriority="low" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/' + appid + '/capsule_184x69.jpg"></td>',
+				'<td><img width="184" height="69" alt="LuckyGameTools image" decoding="async" loading="' + imageLoading + '" fetchpriority="low" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/' + appid + '/capsule_184x69.jpg"></td>',
 				'<td><a href="https://steamdb.info/app/' + appid + '" target="_blank" rel="noopener noreferrer" class="no-underline">' + appid + '</a></td>',
 				'<td>' + date.toLocaleString() + '</td>',
 				'<td class="' + typeClass + '">' + typeLabel + '</td>'

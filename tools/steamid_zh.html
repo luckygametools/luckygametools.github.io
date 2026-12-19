@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Steam 終極情報站 | 純前端</title>
+    <title>SteamID 查詢與轉換工具（SteamID64 / SteamID3 / AccountID / Hex）- LuckyGameTools</title>
     <meta name="description" content="純前端 SteamID 查詢與轉換工具，支援 SteamID64、AccountID、SteamID3、傳統 SteamID、Hex ID、個人頁網址、Steam 清单/清單與入库/入庫輔助查詢。">
     <meta name="keywords" content="steam,luckygametools,SteamID,SteamID64,AccountID,SteamID3,steam清单,Steam清單,steam入库,Steam入庫,个人主页,個人頁,查询工具,查詢工具">
     <!-- SEO metadata -->
@@ -18,12 +18,12 @@
     <meta property="og:title" content="Steam 終極情報站 - SteamID 查詢工具">
     <meta property="og:description" content="純前端 SteamID 查詢與轉換工具，支援 SteamID64、AccountID、SteamID3、傳統 SteamID、Hex ID、個人頁網址、Steam 清单/清單與入库/入庫輔助查詢。">
     <meta property="og:url" content="https://luckygametools.github.io/tools/steamid_zh.html">
-    <meta property="og:image" content="https://luckygametools.github.io/background.jpg">
+    <meta property="og:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Steam 終極情報站 - SteamID 查詢工具">
     <meta name="twitter:description" content="純前端 SteamID 查詢與轉換工具，支援 SteamID64、AccountID、SteamID3、傳統 SteamID、Hex ID、個人頁網址、Steam 清单/清單與入库/入庫輔助查詢。">
-    <meta name="twitter:image" content="https://luckygametools.github.io/background.jpg">
+    <meta name="twitter:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -54,11 +54,17 @@
     <!-- /SEO metadata -->
 
     
-    <link rel="stylesheet" href="../styles.css?v=20260826-tool-bright">
+    <meta name="theme-color" content="#1b2838">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../styles.css?v=20261219-adsense">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+    <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+    <link rel="dns-prefetch" href="https://tpc.googlesyndication.com">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7261994485465423" crossorigin="anonymous"></script>
 <style>
         :root { --bg-main: #171a21; --bg-card: rgba(46, 66, 88, 0.94); --bg-input: rgba(36, 54, 74, 0.96); --steam-blue: #66c0f4; --steam-green: #5c7e10; --text-main: #e6eef6; --text-muted: #a9b8c4; --border-color: #3d5d77; }
-        body { font-family: "Motiva Sans", "Segoe UI", sans-serif; background-color: var(--bg-main); color: var(--text-main); margin: 0; padding: 20px; display: flex; justify-content: center; min-height: 100vh; }
+        body { font-family: "Motiva Sans", "Segoe UI", sans-serif; background-color: var(--bg-main); color: var(--text-main); margin: 0; padding: 96px 20px 40px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; height: auto; box-sizing: border-box; }
         .container { width: 100%; max-width: 1000px; padding: 28px 24px 32px; background: rgba(32, 48, 66, 0.86); border: 1px solid rgba(102, 192, 244, 0.22); border-radius: 8px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28); }
         .header { text-align: center; margin-bottom: 30px; background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)), rgba(50, 72, 96, 0.96); }
         .header h1 { color: #fff; font-size: 2.2rem; margin: 0 0 10px 0; text-shadow: 0 0 10px rgba(102, 192, 244, 0.3); }
@@ -106,6 +112,14 @@
 
         .error-msg { color: #ff5252; text-align: center; margin-bottom: 20px; display: none; }
     </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9897WHQ9FH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9897WHQ9FH');
+    </script>
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -151,7 +165,7 @@
         <!-- 左側：玩家名片 -->
         <div class="card profile-card">
             <div class="avatar-container" id="avatarBox">
-                <img decoding="async" loading="lazy" id="playerAvatar" src="https://avatars.steamstatic.com/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full.jpg" alt="Avatar">
+                <img width="120" height="120" decoding="async" loading="lazy" id="playerAvatar" src="https://avatars.steamstatic.com/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full.jpg" alt="Avatar">
             </div>
             <div class="player-name" id="playerName">等待輸入</div>
             <div class="player-realname" id="playerRealName">---</div>
@@ -357,6 +371,6 @@
     }
 </script>
 
-    <script src="../script.js?v=20260524-duel-split"></script>
+    <script src="../script.js?v=20261219-adsense"></script>
 </body>
 </html>
