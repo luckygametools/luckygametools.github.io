@@ -3967,10 +3967,35 @@ td .lgt-icon {
   min-height: 240px;
 }
 
+/* Prevent Google Auto Ads from overflowing tables or overlapping adjacent blocks */
+.google-auto-placed {
+  max-width: 100% !important;
+  overflow: hidden;
+  clear: both;
+  box-sizing: border-box;
+}
+
+.section p a:not([class]),
+.section li a:not([class]),
+.warning a:not([class]) {
+  color: #7dd3fc;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.section p a:not([class]):hover,
+.section li a:not([class]):hover,
+.warning a:not([class]):hover {
+  color: #bae6fd;
+}
+
 /* Internal discovery strip: boosts Pages/Session & Vignette ad transitions */
 .lgt-discovery-strip {
   position: relative;
   z-index: 10;
+  clear: both;
+  isolation: isolate;
+  overflow: hidden;
   margin: 32px auto 24px;
   padding: 20px 22px;
   border-radius: 10px;

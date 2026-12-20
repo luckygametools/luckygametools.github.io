@@ -704,7 +704,7 @@ function initManualAdSlots() {
 
 function initLegalFooter() {
   const path = location.pathname.replace(/\\/g, "/");
-  if (/(?:^|\/)(?:activety(?:_en|_zh)?|design-preview)\.html$/i.test(path)) {
+  if (/(?:^|\/)(?:activety(?:_en|_zh)?|design-preview|privacy(?:_en|_zh)?|404)\.html$/i.test(path)) {
     return;
   }
 
