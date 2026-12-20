@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="lgt-duel-visual">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Manifest 不可用、磁碟寫入錯誤與下載速度為 0 排查指南 - LuckyGameTools 資料庫</title>
+    <meta name="description" content="整理 Steam 最常見的下載與更新錯誤解法：Manifest 不可用、磁碟寫入錯誤（Disk Write Error）、內容伺服器無法連線與下載速度卡 0 B/s 完整排查步驟。">
+    <meta name="keywords" content="Steam Manifest 不可用,Steam 磁碟寫入錯誤,Steam 下載速度 0,Steam 清除下載快取,Disk Write Error,LuckyGameTools">
+    <!-- SEO metadata -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="LuckyGameTools">
+    <link rel="canonical" href="https://luckygametools.github.io/guides/steam-manifest-and-download-errors_zh.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://luckygametools.github.io/guides/steam-manifest-and-download-errors_zh.html">
+    <link rel="alternate" hreflang="en" href="https://luckygametools.github.io/guides/steam-manifest-and-download-errors_en.html">
+    <link rel="alternate" hreflang="x-default" href="https://luckygametools.github.io/guides/steam-manifest-and-download-errors_en.html">
+    <meta property="og:site_name" content="LuckyGameTools">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Steam Manifest 不可用、磁碟寫入錯誤與下載速度 0 排查指南">
+    <meta property="og:description" content="一步步解決 Steam Manifest 不可用、Disk Write Error 與下載卡 0 B/s 等常見異常。">
+    <meta property="og:url" content="https://luckygametools.github.io/guides/steam-manifest-and-download-errors_zh.html">
+    <meta property="og:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Steam Manifest 不可用、磁碟寫入錯誤與下載速度 0 排查指南">
+    <meta name="twitter:description" content="一步步解決 Steam Manifest 不可用、Disk Write Error 與下載卡 0 B/s 等常見異常。">
+    <meta name="twitter:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "headline": "Steam Manifest 不可用、磁碟寫入錯誤與下載速度為 0 排查指南",
+      "description": "整理 Steam Manifest 不可用、磁碟寫入錯誤與下載卡 0 B/s 的成因與分步修復方式。",
+      "url": "https://luckygametools.github.io/guides/steam-manifest-and-download-errors_zh.html",
+      "inLanguage": "zh-Hant",
+      "image": "https://luckygametools.github.io/assets/og-cover.jpg",
+      "author": { "@type": "Organization", "name": "LuckyGameTools", "url": "https://luckygametools.github.io/" },
+      "publisher": { "@type": "Organization", "name": "LuckyGameTools", "url": "https://luckygametools.github.io/", "logo": { "@type": "ImageObject", "url": "https://luckygametools.github.io/site-icon.svg" } },
+      "isPartOf": { "@type": "WebSite", "name": "LuckyGameTools", "url": "https://luckygametools.github.io/" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://luckygametools.github.io/README_zh.html" },
+        { "@type": "ListItem", "position": 2, "name": "資料庫", "item": "https://luckygametools.github.io/guides/index_zh.html" },
+        { "@type": "ListItem", "position": 3, "name": "Steam Manifest 與下載錯誤排查", "item": "https://luckygametools.github.io/guides/steam-manifest-and-download-errors_zh.html" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Steam 提示「Manifest 不可用」是什麼意思？",
+          "acceptedAnswer": { "@type": "Answer", "text": "表示 Steam 下載伺服器暫時無法提供該遊戲對應版本的檔案清單，或本機下載快取與最新清單不同步。更換下載地區並清除 Steam 下載快取後重啟通常可解決。" }
+        },
+        {
+          "@type": "Question",
+          "name": "出現「磁碟寫入錯誤（Disk Write Error）」該怎麼修？",
+          "acceptedAnswer": { "@type": "Answer", "text": "常見原因包括防毒軟體鎖定檔案、磁碟空間不足、資料夾唯讀屬性或硬碟壞軌。建議先檢查剩餘空間、將 Steam 目錄加入防毒排除項目，並在 Steam 儲存空間設定中執行「修復資料夾」。" }
+        }
+      ]
+    }
+    </script>
+    <!-- /SEO metadata -->
+    <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+    <meta name="theme-color" content="#1b2838">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../styles.min.css?v=20261220-perf">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+    <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+    <link rel="dns-prefetch" href="https://tpc.googlesyndication.com">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7261994485465423" crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9897WHQ9FH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9897WHQ9FH');
+    </script>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="../index.html" class="navbar-brand">
+            <div class="logo-icon"></div>
+            <span>LuckyGameTools</span>
+        </a>
+        <button class="navbar-toggle" aria-expanded="false" id="navbarToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="../README_zh.html" class="nav-link">首頁</a></li>
+                <li class="nav-item"><a href="../README_zh.html#download-section" class="nav-link">下載</a></li>
+                <li class="nav-item"><a href="../qa_zh.html" class="nav-link">常見問題</a></li>
+                <li class="nav-item"><a href="index_zh.html" class="nav-link active">資料庫</a></li>
+                <li class="nav-item"><a href="../patches_zh.html" class="nav-link">補丁插件</a></li>
+                <li class="nav-item"><a href="../game_update_zh.html" class="nav-link">遊戲庫</a></li>
+                <li class="nav-item"><a href="../tools/index_zh.html" class="nav-link">工具箱</a></li>
+                <li class="nav-item"><a href="../devLog.html" class="nav-link">開發日誌</a></li>
+                <li class="nav-item"><a href="../README_zh.html#sponsor" class="nav-link">贊助</a></li>
+                <li class="nav-item language-switch-item"><a href="steam-manifest-and-download-errors_en.html" class="lang-toggle language-switch-toggle active" title="Switch language" aria-label="Switch to English"><span class="lang-toggle-slider"></span><span class="lang-toggle-option en">EN</span><span class="lang-toggle-option zh">中</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="twp"></div>
+    <div class="container content main-content">
+        <header class="header">
+            <div class="badge">排查指南</div>
+            <h1 class="logo"><a href="steam-manifest-and-download-errors_zh.html" class="no-underline">Steam Manifest 與下載錯誤排查</a></h1>
+            <p class="subtitle">快速解決 Manifest 不可用、磁碟寫入錯誤（Disk Write Error）與下載卡 0 B/s</p>
+        </header>
+
+        <section class="section">
+            <h2><span class="lgt-icon icon-warning" aria-hidden="true"></span> 3 大高頻錯誤速查表</h2>
+            <div class="feature-grid feature-scenario-grid">
+                <div class="feature-card">
+                    <h3>Manifest 不可用</h3>
+                    <p>Steam 無法取得該遊戲版本的清單檔，多半由下載節點異常、代理干擾或本機快取過期造成。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>磁碟寫入錯誤</h3>
+                    <p>常見於防毒軟體攔截、磁碟空間不足（解壓縮常需額外空間）、檔案唯讀或硬碟異常。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>下載速度卡 0 B/s</h3>
+                    <p>可能是正在進行大量磁碟解壓寫入（看「磁碟使用率」是否有跑），或是當前下載地區節點擁塞。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="lgt-icon icon-steps" aria-hidden="true"></span> 通用 5 步修復順序</h2>
+            <div class="steps">
+                <div class="step"><div class="step-number">1</div><div><strong>更換下載地區</strong>：Steam「設定 → 下載 → 下載地區」，切換到鄰近地區（如香港、台灣、日本或新加坡）並重啟。</div></div>
+                <div class="step"><div class="step-number">2</div><div><strong>清除下載快取</strong>：在「設定 → 下載」點擊「清除快取」，讓 Steam 重新同步最新 Manifest 清單。</div></div>
+                <div class="step"><div class="step-number">3</div><div><strong>修復遊戲庫資料夾</strong>：進入「設定 → 儲存空間」，點擊右側「...」選擇「修復資料夾」重設存取權限。</div></div>
+                <div class="step"><div class="step-number">4</div><div><strong>驗證遊戲檔案完整性</strong>：對異常遊戲右鍵「內容 → 已安裝檔案 → 驗證遊戲檔案的完整性」。</div></div>
+                <div class="step"><div class="step-number">5</div><div><strong>檢查防毒與下載暫存檔</strong>：確認 Windows Defender 未隔離遊戲執行檔，必要時刪除 <code>steamapps/downloading/&lt;AppID&gt;</code> 殘留暫存後重試。</div></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="lgt-icon icon-link" aria-hidden="true"></span> 延伸閱讀</h2>
+            <p>需要確認遊戲 AppID 對應的 <code>appmanifest_&lt;AppID&gt;.acf</code> 檔案？請使用 <a href="../tools/appid-lookup_zh.html">Steam AppID 查詢工具</a>，或查看 <a href="../features/manifest-management_zh.html">遊戲清單管理專題</a> 與 <a href="../qa_zh.html">完整常見問題</a>。</p>
+        </section>
+
+        <footer>
+            <p>© 2024-2026 LuckyGameTools</p>
+            <p><a href="index_zh.html">返回資料庫</a> · <a href="../qa_zh.html">常見問題</a> · <a href="../README_zh.html">返回首頁</a></p>
+            <div class="lgt-footer-legal"><a href="../privacy_zh.html">隱私權政策與免責聲明</a> · <a href="../privacy_en.html">Privacy Policy</a></div>
+        </footer>
+    </div>
+
+    <script defer src="../twallpaper.js"></script>
+    <script defer src="../script.js?v=20261220-perf"></script>
+</body>
+</html>

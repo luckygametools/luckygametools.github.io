@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="lgt-duel-visual">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam AppID 查詢工具 - 依遊戲名稱、別名反查 Steam 遊戲 ID | LuckyGameTools</title>
+    <meta name="description" content="免費純前端 Steam AppID 查詢工具，支援繁體中文、簡體中文與英文遊戲名稱或俗稱即時反查 Steam AppID，一鍵複製 ID 並快速前往 Steam 商店頁與 SteamDB。">
+    <meta name="keywords" content="Steam AppID 查詢,Steam AppID finder,遊戲 AppID 反查,Steam 遊戲 ID,SteamDB,LuckyGameTools">
+    <!-- SEO metadata -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="LuckyGameTools">
+    <link rel="canonical" href="https://luckygametools.github.io/tools/appid-lookup_zh.html">
+    <link rel="alternate" hreflang="en" href="https://luckygametools.github.io/tools/appid-lookup_en.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://luckygametools.github.io/tools/appid-lookup_zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://luckygametools.github.io/tools/appid-lookup_en.html">
+    <meta property="og:site_name" content="LuckyGameTools">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Steam AppID 查詢工具 - 依遊戲名稱反查 Steam AppID">
+    <meta property="og:description" content="支援中英文遊戲名稱與俗稱即時反查 Steam AppID，一鍵複製並直連 Steam 商店頁與 SteamDB。">
+    <meta property="og:url" content="https://luckygametools.github.io/tools/appid-lookup_zh.html">
+    <meta property="og:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Steam AppID 查詢工具 - 依遊戲名稱反查 Steam AppID">
+    <meta name="twitter:description" content="支援中英文遊戲名稱與俗稱即時反查 Steam AppID，一鍵複製並直連 Steam 商店頁與 SteamDB。">
+    <meta name="twitter:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Steam AppID 查詢工具",
+      "url": "https://luckygametools.github.io/tools/appid-lookup_zh.html",
+      "description": "免費純前端 Steam AppID 查詢工具，支援繁體中文、簡體中文與英文遊戲名稱反查 Steam AppID。",
+      "inLanguage": "zh-Hant",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "LuckyGameTools",
+        "url": "https://luckygametools.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LuckyGameTools",
+        "url": "https://luckygametools.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://luckygametools.github.io/site-icon.svg"
+        }
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://luckygametools.github.io/README_zh.html" },
+        { "@type": "ListItem", "position": 2, "name": "工具箱", "item": "https://luckygametools.github.io/tools/index_zh.html" },
+        { "@type": "ListItem", "position": 3, "name": "Steam AppID 查詢工具", "item": "https://luckygametools.github.io/tools/appid-lookup_zh.html" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "什麼是 Steam AppID？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Steam AppID 是 Valve 分配給每款遊戲、DLC、工具或試玩版的唯一數字編號，例如 Counter-Strike 2 的 AppID 是 730，SpaceWar 的 AppID 是 480。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎麼用遊戲名稱或數字反查 AppID？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "直接在上方搜尋框輸入繁體中文、簡體中文、英文名稱或直接輸入數字 AppID，工具會即時在瀏覽器內檢索多語系遊戲別名庫並顯示對應的官方名稱與商店連結。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "這個查詢工具需要登入 Steam 帳號嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。本工具為純前端靜態檢索，完全免登入、不收集任何帳號資訊。"
+          }
+        }
+      ]
+    }
+    </script>
+    <!-- /SEO metadata -->
+    <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+    <meta name="theme-color" content="#1b2838">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../styles.min.css?v=20261220-perf">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+    <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+    <link rel="dns-prefetch" href="https://tpc.googlesyndication.com">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7261994485465423" crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9897WHQ9FH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9897WHQ9FH');
+    </script>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="../index.html" class="navbar-brand">
+            <div class="logo-icon"></div>
+            <span>LuckyGameTools</span>
+        </a>
+        <button class="navbar-toggle" aria-expanded="false" id="navbarToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="../README_zh.html" class="nav-link">首頁</a></li>
+                <li class="nav-item"><a href="../README_zh.html#download-section" class="nav-link">下載</a></li>
+                <li class="nav-item"><a href="../qa_zh.html" class="nav-link">常見問題</a></li>
+                <li class="nav-item"><a href="../guides/index_zh.html" class="nav-link">資料庫</a></li>
+                <li class="nav-item"><a href="../patches_zh.html" class="nav-link">補丁插件</a></li>
+                <li class="nav-item"><a href="../game_update_zh.html" class="nav-link">遊戲庫</a></li>
+                <li class="nav-item"><a href="index_zh.html" class="nav-link active">工具箱</a></li>
+                <li class="nav-item"><a href="../devLog.html" class="nav-link">開發日誌</a></li>
+                <li class="nav-item"><a href="../README_zh.html#sponsor" class="nav-link">贊助</a></li>
+                <li class="nav-item language-switch-item"><a href="appid-lookup_en.html" class="lang-toggle language-switch-toggle active" title="Switch language" aria-label="Switch to English"><span class="lang-toggle-slider"></span><span class="lang-toggle-option en">EN</span><span class="lang-toggle-option zh">中</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="twp"></div>
+    <div class="container content main-content">
+        <header class="header">
+            <div class="badge">純前端線上工具</div>
+            <h1 class="logo"><a href="appid-lookup_zh.html" class="no-underline">Steam AppID 查詢工具</a></h1>
+            <p class="subtitle">輸入繁中、簡中、英文遊戲名稱或數字 AppID，秒查對應 Steam AppID、商店頁與 SteamDB</p>
+        </header>
+
+        <section class="section">
+            <h2><span class="lgt-icon icon-hash" aria-hidden="true"></span> 即時搜尋 Steam AppID（支援 29 種語言別名庫）</h2>
+            <form class="lgt-appid-search-box" id="appidLookupForm">
+                <input type="search" id="appidLookupInput" autocomplete="off" placeholder="輸入任一語言遊戲名、俗稱或 AppID（例如：艾爾登法環、エルデンリング、GTA、1245620）..." aria-label="搜尋遊戲名稱或 AppID">
+                <select id="appidLangSelect" aria-label="選擇檢索語系" style="padding:12px 14px;border-radius:8px;border:1px solid rgba(102,192,244,0.35);background:rgba(16,26,38,0.92);color:#fff;font-size:0.94rem;">
+                    <option value="smart">智能多語（中英優先 → 自動擴展 29 語）</option>
+                    <option value="all">全部 29 種 Steam 語言（全庫檢索）</option>
+                </select>
+                <button type="submit" id="appidLookupBtn">查詢 AppID</button>
+            </form>
+            <div class="lgt-appid-status" id="appidLookupStatus" role="status" aria-live="polite">支援 29 種 Steam 語系官方名、俗稱別名與數字 AppID 反查（按 Enter 可強制展開全 29 語檢索）</div>
+            <div class="lgt-appid-results" id="appidLookupResults"></div>
+        </section>
+
+        <section class="lgt-tool-seo-guide">
+            <h2>Steam AppID 是什麼？哪裡會用到？</h2>
+            <p><strong>Steam AppID</strong> 是 Steam 平台用來識別每一款遊戲、DLC、原聲帶或專用伺服器的唯一純數字代碼。不論你在備份遊戲存檔、查找創意工坊（Workshop）資料夾、設定遊戲啟動參數，或是查詢 SteamDB 更新紀錄時，都需要用到正確的 AppID。</p>
+            <div class="lgt-tool-table-wrap">
+                <table class="lgt-tool-table">
+                    <thead>
+                        <tr>
+                            <th>常見用途</th>
+                            <th>對應路徑或網址格式</th>
+                            <th>範例（以 AppID 730 為例）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Steam 官方商店頁</td>
+                            <td><code>store.steampowered.com/app/&lt;AppID&gt;/</code></td>
+                            <td><code>store.steampowered.com/app/730/</code></td>
+                        </tr>
+                        <tr>
+                            <td>SteamDB 版本與更新資訊</td>
+                            <td><code>steamdb.info/app/&lt;AppID&gt;/</code></td>
+                            <td><code>steamdb.info/app/730/</code></td>
+                        </tr>
+                        <tr>
+                            <td>本地 Manifest 清單檔</td>
+                            <td><code>steamapps/appmanifest_&lt;AppID&gt;.acf</code></td>
+                            <td><code>appmanifest_730.acf</code></td>
+                        </tr>
+                        <tr>
+                            <td>創意工坊 Mod 目錄</td>
+                            <td><code>steamapps/workshop/content/&lt;AppID&gt;/</code></td>
+                            <td><code>workshop/content/730/</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>常見問題 FAQ</h3>
+            <div class="lgt-tool-faq-list">
+                <div class="lgt-tool-faq-item">
+                    <strong>Q1：為什麼同一款遊戲搜尋出好幾個不同的 AppID？</strong>
+                    <p>Steam 會幫「主程式、試玩版（Demo）、測試服（Playtest）、原聲帶、獨立 DLC」各自配發不同的 AppID。建議點開結果卡片上的「Steam 商店」確認是否為遊戲本體。</p>
+                </div>
+                <div class="lgt-tool-faq-item">
+                    <strong>Q2：我只知道數字 AppID，可以反查遊戲名稱嗎？</strong>
+                    <p>可以。直接在上方搜尋框輸入純數字 AppID（例如 <code>1245620</code> 或 <code>2358720</code>），工具會直接幫你找出對應名稱並產生商店與 SteamDB 連結。</p>
+                </div>
+                <div class="lgt-tool-faq-item">
+                    <strong>Q3：AppID 跟 SteamID 有什麼不同？</strong>
+                    <p>AppID 代表「遊戲／軟體」，SteamID 代表「玩家帳號」。如果你想查詢自己的 SteamID64 或 AccountID，請使用 <a href="steamid_zh.html">SteamID 查詢工具</a> 或閱讀 <a href="../guides/what-is-steam-appid_zh.html">什麼是 Steam AppID 完整指南</a>。</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2024-2026 LuckyGameTools</p>
+            <p><a href="index_zh.html">返回工具箱</a> · <a href="../guides/what-is-steam-appid_zh.html">什麼是 AppID</a> · <a href="../README_zh.html">返回首頁</a></p>
+            <div class="lgt-footer-legal"><a href="../privacy_zh.html">隱私權政策與免責聲明</a> · <a href="../privacy_en.html">Privacy Policy</a></div>
+        </footer>
+    </div>
+
+    <script defer src="../twallpaper.js"></script>
+    <script defer src="../script.js?v=20261220-perf"></script>
+    <script>
+    (function() {
+      const baseDir = "../data/steam-game-aliases/";
+      const primaryLangs = ["tchinese", "schinese", "english"];
+      const form = document.getElementById("appidLookupForm");
+      const input = document.getElementById("appidLookupInput");
+      const langSelect = document.getElementById("appidLangSelect");
+      const statusEl = document.getElementById("appidLookupStatus");
+      const resultsEl = document.getElementById("appidLookupResults");
+
+      const langLabels = Object.create(null);
+      const searchCache = Object.create(null);
+      let primaryPromise = null;
+      let fullPromise = null;
+      let detailsPromise = null;
+      let debounceTimer = 0;
+      let requestSeq = 0;
+
+      function normalizeQuery(v) {
+        return String(v || "").trim().toLowerCase().replace(/\s+/g, " ");
+      }
+      function compactKey(v) {
+        return normalizeQuery(v).replace(/[\s\-_:：·•.,!?'’"()\[\]（）【】]/g, "");
+      }
+      function fetchJson(url) {
+        return fetch(url, { cache: "force-cache" }).then(r => {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        });
+      }
+
+      // Populate 29 languages dynamically from manifest.json
+      fetchJson(baseDir + "manifest.json").then(manifest => {
+        if (!manifest || !Array.isArray(manifest.languages)) return;
+        manifest.languages.forEach(lang => {
+          langLabels[lang.key] = lang.zh_name || lang.native_name || lang.key;
+          const opt = document.createElement("option");
+          opt.value = lang.key;
+          opt.textContent = `${lang.zh_name || lang.key} (${lang.native_name || lang.key})`;
+          langSelect.appendChild(opt);
+        });
+        statusEl.textContent = `已連線至 ${manifest.app_count.toLocaleString()} 款遊戲 × ${manifest.language_count} 種 Steam 語系別名庫（支援任意語系、俗稱與數字 AppID）`;
+      }).catch(() => {});
+
+      function loadGameDetails() {
+        if (!detailsPromise) {
+          detailsPromise = Promise.all(
+            primaryLangs.map(k => fetchJson(`${baseDir}by-language/${k}.json`).catch(() => null))
+          ).then(payloads => {
+            const map = Object.create(null);
+            payloads.forEach(p => {
+              if (!p || !p.apps) return;
+              Object.keys(p.apps).forEach(id => {
+                const rec = p.apps[id];
+                const title = String((rec && rec.official) || (rec && Array.isArray(rec.aliases) && rec.aliases[0]) || "").trim();
+                if (!title) return;
+                if (!map[id] || (map[id] === id && title !== id)) {
+                  map[id] = title;
+                }
+              });
+            });
+            return map;
+          });
+        }
+        return detailsPromise;
+      }
+
+      function mergePayloads(payloads) {
+        const merged = Object.create(null);
+        payloads.forEach(p => {
+          const entries = p && p.entries ? p.entries : {};
+          Object.keys(entries).forEach(key => {
+            const arr = Array.isArray(entries[key]) ? entries[key] : [];
+            merged[key] = merged[key] ? merged[key].concat(arr) : arr.slice();
+          });
+        });
+        return merged;
+      }
+
+      function loadEntriesForScope(scope) {
+        if (scope === "all") {
+          if (!fullPromise) {
+            fullPromise = fetchJson(`${baseDir}search/all.json`).then(p => (p && p.entries) ? p.entries : {});
+          }
+          return fullPromise;
+        }
+        if (scope === "smart") {
+          if (!primaryPromise) {
+            primaryPromise = Promise.all(
+              primaryLangs.map(k => fetchJson(`${baseDir}search/by-language/${k}.json`).catch(() => null))
+            ).then(mergePayloads);
+          }
+          return primaryPromise;
+        }
+        if (!searchCache[scope]) {
+          searchCache[scope] = fetchJson(`${baseDir}search/by-language/${scope}.json`).then(p => (p && p.entries) ? p.entries : {});
+        }
+        return searchCache[scope];
+      }
+
+      function searchEntries(entries, rawQuery, detailsMap) {
+        const q = normalizeQuery(rawQuery);
+        const qCompact = compactKey(rawQuery);
+        const byApp = new Map();
+
+        function recordHit(entry, score, matchedName) {
+          const appid = String(entry.appid || "").trim();
+          if (!appid) return;
+          const langKey = String(entry.language_key || entry.steam_language || "").toLowerCase();
+          const langRank = primaryLangs.indexOf(langKey);
+          const bonus = langRank >= 0 ? (3 - langRank) * 2 : 0;
+          const totalScore = score + bonus;
+          const prev = byApp.get(appid);
+          if (!prev || totalScore > prev.score) {
+            byApp.set(appid, {
+              appid,
+              title: detailsMap[appid] || matchedName || `Steam App #${appid}`,
+              matchedName: matchedName || detailsMap[appid] || appid,
+              langKey,
+              score: totalScore
+            });
+          }
+        }
+
+        // Direct numeric AppID check
+        if (/^\d{2,9}$/.test(q) && detailsMap[q]) {
+          recordHit({ appid: q, language_key: "tchinese" }, 1000, detailsMap[q]);
+        }
+
+        const keys = Object.keys(entries);
+        for (let i = 0; i < keys.length; i++) {
+          const key = keys[i];
+          let score = 0;
+          if (key === q) {
+            score = 900;
+          } else if (key.startsWith(q)) {
+            score = 700 - Math.min(200, key.length - q.length);
+          } else if (key.includes(q)) {
+            score = 450 - Math.min(180, key.length - q.length);
+          } else if (qCompact.length >= 2) {
+            const kc = compactKey(key);
+            if (kc === qCompact) score = 850;
+            else if (kc.startsWith(qCompact)) score = 620;
+            else if (kc.includes(qCompact)) score = 380;
+          }
+          if (!score) continue;
+          const list = entries[key];
+          if (!Array.isArray(list)) continue;
+          for (let j = 0; j < list.length; j++) {
+            recordHit(list[j], score, list[j].name || key);
+          }
+        }
+
+        return Array.from(byApp.values())
+          .sort((a, b) => b.score - a.score || Number(a.appid) - Number(b.appid))
+          .slice(0, 30);
+      }
+
+      function renderResults(items, rawQuery, scopeLabel) {
+        resultsEl.replaceChildren();
+        if (!items.length) {
+          if (/^\d{2,9}$/.test(rawQuery)) {
+            items = [{ appid: rawQuery, title: `Steam App #${rawQuery}`, matchedName: rawQuery, langKey: "" }];
+          } else {
+            statusEl.textContent = `在「${scopeLabel}」中找不到「${rawQuery}」。可切換為「全部 29 種 Steam 語言」或改用英文原名／數字 AppID。`;
+            return;
+          }
+        }
+        statusEl.textContent = `在「${scopeLabel}」找到 ${items.length} 筆最相關結果`;
+        const frag = document.createDocumentFragment();
+        items.forEach(item => {
+          const card = document.createElement("article");
+          card.className = "lgt-appid-card";
+
+          const top = document.createElement("div");
+          top.className = "lgt-appid-card-top";
+
+          const img = document.createElement("img");
+          img.width = 184;
+          img.height = 69;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.alt = item.title;
+          img.src = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${item.appid}/capsule_184x69.jpg`;
+          img.onerror = function() { this.style.display = "none"; };
+
+          const info = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "lgt-appid-card-title";
+          title.textContent = item.title;
+
+          const meta = document.createElement("div");
+          meta.className = "lgt-appid-card-meta";
+          const langLabel = item.langKey ? (langLabels[item.langKey] || item.langKey) : "";
+          meta.textContent = langLabel && item.matchedName && item.matchedName !== item.title
+            ? `AppID: ${item.appid} · 匹配：${item.matchedName} (${langLabel})`
+            : (langLabel ? `AppID: ${item.appid} · ${langLabel}` : `AppID: ${item.appid}`);
+
+          info.appendChild(title);
+          info.appendChild(meta);
+          top.appendChild(img);
+          top.appendChild(info);
+
+          const actions = document.createElement("div");
+          actions.className = "lgt-appid-card-actions";
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "lgt-appid-btn";
+          copyBtn.textContent = "複製 AppID";
+          copyBtn.addEventListener("click", () => {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(item.appid).then(() => {
+                copyBtn.textContent = "已複製!";
+                setTimeout(() => { copyBtn.textContent = "複製 AppID"; }, 1600);
+              });
+            }
+          });
+
+          const storeLink = document.createElement("a");
+          storeLink.className = "lgt-appid-btn";
+          storeLink.href = `https://store.steampowered.com/app/${item.appid}/`;
+          storeLink.target = "_blank";
+          storeLink.rel = "noopener noreferrer";
+          storeLink.textContent = "Steam 商店";
+
+          const dbLink = document.createElement("a");
+          dbLink.className = "lgt-appid-btn";
+          dbLink.href = `https://steamdb.info/app/${item.appid}/`;
+          dbLink.target = "_blank";
+          dbLink.rel = "noopener noreferrer";
+          dbLink.textContent = "SteamDB";
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(storeLink);
+          actions.appendChild(dbLink);
+
+          card.appendChild(top);
+          card.appendChild(actions);
+          frag.appendChild(card);
+        });
+        resultsEl.appendChild(frag);
+      }
+
+      async function doSearch(forceFull) {
+        const raw = (input.value || "").trim();
+        if (raw.length < 2) {
+          resultsEl.replaceChildren();
+          statusEl.textContent = "請輸入至少 2 個字元的遊戲名稱、別名或數字 AppID。";
+          return;
+        }
+        const seq = ++requestSeq;
+        const selected = langSelect.value;
+        const useFullDirectly = selected === "all" || (selected === "smart" && forceFull);
+
+        try {
+          statusEl.textContent = useFullDirectly
+            ? "正在載入全部 29 種 Steam 語系完整別名庫（首次約 2～3 秒）..."
+            : "正在檢索 Steam 別名索引...";
+          const [entries, detailsMap] = await Promise.all([
+            loadEntriesForScope(useFullDirectly ? "all" : selected),
+            loadGameDetails()
+          ]);
+          if (seq !== requestSeq) return;
+
+          let results = searchEntries(entries, raw, detailsMap);
+          let scopeLabel = useFullDirectly
+            ? "全部 29 種語系"
+            : (selected === "smart" ? "中英主索引" : (langLabels[selected] || selected));
+
+          // Smart auto-expansion to full 29-language corpus if primary has < 6 hits
+          if (selected === "smart" && !useFullDirectly && results.length < 6) {
+            renderResults(results, raw, scopeLabel);
+            statusEl.textContent = `主索引找到 ${results.length} 筆，正在自動擴展至全部 29 種語系檢索...`;
+            const fullEntries = await loadEntriesForScope("all");
+            if (seq !== requestSeq) return;
+            results = searchEntries(fullEntries, raw, detailsMap);
+            scopeLabel = "全部 29 種語系";
+          }
+
+          renderResults(results, raw, scopeLabel);
+        } catch (err) {
+          if (seq !== requestSeq) return;
+          statusEl.textContent = "索引載入失敗，請檢查網路連線後重試。";
+        }
+      }
+
+      form.addEventListener("submit", e => { e.preventDefault(); clearTimeout(debounceTimer); doSearch(true); });
+      langSelect.addEventListener("change", () => { if ((input.value || "").trim().length >= 2) doSearch(false); });
+      input.addEventListener("input", () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => doSearch(false), 280);
+      });
+    })();
+    </script>
+</body>
+</html>

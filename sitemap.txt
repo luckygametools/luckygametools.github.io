@@ -41,3 +41,13 @@ https://luckygametools.github.io/guides/what-is-steamid_en.html
 https://luckygametools.github.io/guides/what-is-steamid_zh.html
 https://luckygametools.github.io/privacy_en.html
 https://luckygametools.github.io/privacy_zh.html
+https://luckygametools.github.io/tools/appid-lookup_en.html
+https://luckygametools.github.io/tools/appid-lookup_zh.html
+https://luckygametools.github.io/guides/what-is-steam-family-sharing_en.html
+https://luckygametools.github.io/guides/what-is-steam-family-sharing_zh.html
+https://luckygametools.github.io/guides/what-is-steam-workshop_en.html
+https://luckygametools.github.io/guides/what-is-steam-workshop_zh.html
+https://luckygametools.github.io/guides/what-is-steam-offline-mode_en.html
+https://luckygametools.github.io/guides/what-is-steam-offline-mode_zh.html
+https://luckygametools.github.io/guides/steam-manifest-and-download-errors_en.html
+https://luckygametools.github.io/guides/steam-manifest-and-download-errors_zh.html

@@ -4090,3 +4090,233 @@ td .lgt-icon {
     grid-template-columns: 1fr;
   }
 }
+
+/* Mobile & touch GPU relief: disable heavy blur & animated cursor SVGs on touch/small screens */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  body,
+  a,
+  button,
+  .contact-btn,
+  .download-btn,
+  .feature-card,
+  .nav-link {
+    cursor: auto !important;
+    animation: none !important;
+  }
+
+  .navbar,
+  .section,
+  .header,
+  .card,
+  .feature-card,
+  .modal,
+  .qr-box,
+  .tooltip-wrapper .tooltip-text {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .navbar {
+    background: rgba(15, 15, 26, 0.96);
+  }
+}
+
+/* Tool page SEO reference guide & FAQ card (cleanly spaced below tool interaction area) */
+.lgt-tool-seo-guide {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(102, 192, 244, 0.2);
+  background: rgba(24, 38, 54, 0.88);
+  color: #d8e4ef;
+  box-sizing: border-box;
+}
+
+.lgt-tool-seo-guide h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  color: #66c0f4;
+}
+
+.lgt-tool-seo-guide h3 {
+  margin: 18px 0 8px;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.lgt-tool-seo-guide p {
+  margin: 0 0 10px;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: #c7d5e0;
+}
+
+.lgt-tool-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 16px;
+}
+
+.lgt-tool-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.lgt-tool-table th,
+.lgt-tool-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(102, 192, 244, 0.16);
+}
+
+.lgt-tool-table th {
+  color: #66c0f4;
+  background: rgba(15, 24, 36, 0.65);
+  white-space: nowrap;
+}
+
+.lgt-tool-table code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(10, 18, 28, 0.72);
+  color: #e6f4ff;
+  font-size: 0.85em;
+}
+
+.lgt-tool-faq-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.lgt-tool-faq-item {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: rgba(15, 24, 36, 0.56);
+  border-left: 3px solid rgba(102, 192, 244, 0.5);
+}
+
+.lgt-tool-faq-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #ffffff;
+  font-size: 0.94rem;
+}
+
+.lgt-tool-faq-item p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+/* AppID Lookup Tool styles */
+.lgt-appid-search-box {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0 12px;
+}
+
+.lgt-appid-search-box input {
+  flex: 1 1 280px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(102, 192, 244, 0.35);
+  background: rgba(16, 26, 38, 0.92);
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+}
+
+.lgt-appid-search-box input:focus {
+  border-color: #66c0f4;
+  box-shadow: 0 0 0 3px rgba(102, 192, 244, 0.2);
+}
+
+.lgt-appid-search-box button {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.96rem;
+  cursor: pointer;
+}
+
+.lgt-appid-status {
+  font-size: 0.88rem;
+  color: #9fb8cc;
+  margin-bottom: 14px;
+  min-height: 1.4em;
+}
+
+.lgt-appid-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.lgt-appid-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(102, 192, 244, 0.2);
+  background: rgba(20, 32, 46, 0.88);
+}
+
+.lgt-appid-card-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.lgt-appid-card img {
+  width: 120px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.lgt-appid-card-title {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 0.96rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.lgt-appid-card-meta {
+  font-size: 0.84rem;
+  color: #7dd3fc;
+  margin-top: 2px;
+  font-family: monospace;
+}
+
+.lgt-appid-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lgt-appid-btn {
+  padding: 6px 11px;
+  border-radius: 5px;
+  border: 1px solid rgba(102, 192, 244, 0.32);
+  background: rgba(102, 192, 244, 0.12);
+  color: #e6f4ff;
+  font-size: 0.82rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lgt-appid-btn:hover {
+  background: rgba(102, 192, 244, 0.26);
+}

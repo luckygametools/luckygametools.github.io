@@ -50,13 +50,36 @@
       "browserRequirements": "Requires JavaScript"
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between SteamID64, SteamID3, and AccountID?",
+          "acceptedAnswer": { "@type": "Answer", "text": "They all refer to the same Steam account: SteamID64 is the 17-digit community ID (7656119...), AccountID is the 32-bit offset after subtracting 76561197960265728, and SteamID3 is written as [U:1:AccountID]." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert a SteamID if the profile is private?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Numeric conversions between SteamID64, AccountID, SteamID3, Legacy ID, and FiveM Hex run locally in your browser without needing public profile access." }
+        },
+        {
+          "@type": "Question",
+          "name": "When is the Hex ID (FiveM) format needed?",
+          "acceptedAnswer": { "@type": "Answer", "text": "FiveM and RedM GTA/RDR2 servers frequently use the hexadecimal representation of SteamID64 for whitelists and admin permissions." }
+        }
+      ]
+    }
+    </script>
     <!-- /SEO metadata -->
 
     
     <meta name="theme-color" content="#1b2838">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=20261220-polish">
+    <link rel="stylesheet" href="../styles.min.css?v=20261220-perf">
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
     <link rel="dns-prefetch" href="https://tpc.googlesyndication.com">
@@ -192,6 +215,40 @@
             </p>
         </div>
     </div>
+
+    <section class="lgt-tool-seo-guide">
+        <h2>SteamID Format Reference &amp; Usage Guide</h2>
+        <p>Every Steam account has a permanent underlying identifier that appears in different formats across games, APIs, and server configs. This page converts all five formats locally in your browser using <code>BigInt</code> precision without logging your input.</p>
+        <div class="lgt-tool-table-wrap">
+            <table class="lgt-tool-table">
+                <thead>
+                    <tr><th>Format</th><th>Example</th><th>Common Use Cases</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>SteamID64</td><td><code>76561198099466387</code></td><td>Steam profile URLs, Web APIs, general lookup tools</td></tr>
+                    <tr><td>AccountID (32-bit)</td><td><code>139200659</code></td><td>Dota 2 Friend ID, CS2, local <code>userdata</code> folder name</td></tr>
+                    <tr><td>SteamID3</td><td><code>[U:1:139200659]</code></td><td>Source engine server logs and modern Steam tooling</td></tr>
+                    <tr><td>Legacy SteamID</td><td><code>STEAM_0:1:69600329</code></td><td>Classic CS / Garry's Mod / SourceMod admin configs</td></tr>
+                    <tr><td>Hex ID</td><td><code>1100001084c04b3</code></td><td>FiveM &amp; RedM server whitelists and permissions</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <h3>Frequently Asked Questions</h3>
+        <div class="lgt-tool-faq-list">
+            <div class="lgt-tool-faq-item">
+                <strong>Q1: How is SteamID64 converted to 32-bit AccountID?</strong>
+                <p>Use the formula <code>SteamID64 = 76561197960265728 + AccountID</code>. For instant two-way numeric conversion only, try our lightweight <a href="steamid32-64_en.html">SteamID64 / 32 Converter</a>.</p>
+            </div>
+            <div class="lgt-tool-faq-item">
+                <strong>Q2: Does conversion work for private Steam profiles?</strong>
+                <p>Yes. Entering any numeric SteamID64, SteamID3, Legacy ID, or Hex ID converts all formats locally even when a Steam profile is private.</p>
+            </div>
+            <div class="lgt-tool-faq-item">
+                <strong>Q3: Need a visual walkthrough or a game AppID instead?</strong>
+                <p>Read <a href="../guides/what-is-steamid_en.html">What Is a SteamID?</a> or open our <a href="appid-lookup_en.html">Steam AppID Finder</a> to search any game's AppID.</p>
+            </div>
+        </div>
+    </section>
 </div>
 
 <script>
@@ -370,6 +427,6 @@
     }
 </script>
 
-    <script src="../script.js?v=20261220-polish"></script>
+    <script defer src="../script.js?v=20261220-perf"></script>
 </body>
 </html>

@@ -772,22 +772,26 @@ function initDiscoveryStrip() {
 
   const pool = zh
     ? [
+        { path: "tools/appid-lookup_zh.html", tag: "線上工具", title: "Steam AppID 反查工具" },
         { path: "tools/steamid_zh.html", tag: "線上工具", title: "SteamID 查詢與多格式轉換" },
         { path: "tools/steamid32-64_zh.html", tag: "線上工具", title: "SteamID64 / SteamID32 互轉" },
+        { path: "guides/steam-manifest-and-download-errors_zh.html", tag: "排查指南", title: "Steam Manifest 與下載錯誤排查" },
+        { path: "guides/what-is-steam-family-sharing_zh.html", tag: "知識指南", title: "Steam 家庭共享規則與限制" },
+        { path: "guides/what-is-steam-workshop_zh.html", tag: "知識指南", title: "Steam 創意工坊與 Mod 備份" },
+        { path: "guides/what-is-steam-offline-mode_zh.html", tag: "知識指南", title: "Steam 離線模式設定與排查" },
         { path: "guides/what-is-denuvo_zh.html", tag: "知識指南", title: "什麼是 D加密（Denuvo）？" },
-        { path: "guides/what-is-steam-appid_zh.html", tag: "知識指南", title: "什麼是 Steam AppID？" },
-        { path: "guides/what-is-steamid_zh.html", tag: "知識指南", title: "什麼是 SteamID 與 64/32 差異？" },
-        { path: "guides/what-is-480-online_zh.html", tag: "知識指南", title: "什麼是 480（SpaceWar）聯機？" },
-        { path: "qa_zh.html", tag: "常見問題", title: "LuckyGameTools 完整 FAQ 排查" }
+        { path: "guides/what-is-steam-appid_zh.html", tag: "知識指南", title: "什麼是 Steam AppID？" }
       ]
     : [
+        { path: "tools/appid-lookup_en.html", tag: "Online Tool", title: "Steam AppID Finder & Lookup" },
         { path: "tools/steamid_en.html", tag: "Online Tool", title: "SteamID Lookup & Converter" },
         { path: "tools/steamid32-64_en.html", tag: "Online Tool", title: "SteamID64 / AccountID Converter" },
+        { path: "guides/steam-manifest-and-download-errors_en.html", tag: "Troubleshooting", title: "Fix Steam Manifest & Download Errors" },
+        { path: "guides/what-is-steam-family-sharing_en.html", tag: "Guide", title: "Steam Family Sharing Rules & Limits" },
+        { path: "guides/what-is-steam-workshop_en.html", tag: "Guide", title: "Steam Workshop Paths & Mod Backup" },
+        { path: "guides/what-is-steam-offline-mode_en.html", tag: "Guide", title: "Steam Offline Mode Setup & Fixes" },
         { path: "guides/what-is-denuvo_en.html", tag: "Guide", title: "What Is Denuvo Startup Protection?" },
-        { path: "guides/what-is-steam-appid_en.html", tag: "Guide", title: "What Is a Steam AppID?" },
-        { path: "guides/what-is-steamid_en.html", tag: "Guide", title: "What Is a SteamID (64 vs 32)?" },
-        { path: "guides/what-is-480-online_en.html", tag: "Guide", title: "What Is 480 (SpaceWar) Online?" },
-        { path: "qa_en.html", tag: "FAQ", title: "LuckyGameTools Troubleshooting FAQ" }
+        { path: "guides/what-is-steam-appid_en.html", tag: "Guide", title: "What Is a Steam AppID?" }
       ];
 
   const items = pool.filter(item => !currentPath.endsWith("/" + item.path.toLowerCase())).slice(0, 4);

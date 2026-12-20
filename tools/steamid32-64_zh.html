@@ -51,13 +51,31 @@
       "browserRequirements": "Requires JavaScript"
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "SteamID64 和 SteamID32（AccountID）的換算公式是什麼？",
+          "acceptedAnswer": { "@type": "Answer", "text": "SteamID64 減去固定常數 76561197960265728 即為 SteamID32（AccountID）；反之，AccountID 加上 76561197960265728 即為 17 位的 SteamID64。" }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼要用 BigInt 計算 SteamID64？",
+          "acceptedAnswer": { "@type": "Answer", "text": "因為 17 位的 SteamID64 超過 JavaScript 傳統 Number 的安全整數上限（2^53 - 1），直接加減會出現尾數誤差；使用 BigInt 可保證 100% 精準。" }
+        }
+      ]
+    }
+    </script>
     <!-- /SEO metadata -->
 
     
     <meta name="theme-color" content="#1b2838">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=20261220-polish">
+    <link rel="stylesheet" href="../styles.min.css?v=20261220-perf">
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
     <link rel="dns-prefetch" href="https://tpc.googlesyndication.com">
@@ -176,6 +194,29 @@
     <div class="footer">
         使用 BigInt 技術確保 64 位精度準確
     </div>
+
+    <section class="lgt-tool-seo-guide">
+        <h2>SteamID64 與 SteamID32 換算公式說明</h2>
+        <p>Steam 帳號的 17 位 <strong>SteamID64</strong>（例如 <code>76561198099466387</code>）與 32 位 <strong>AccountID / Dota2 ID</strong>（例如 <code>139200659</code>）之間相差固定常數 <code>76561197960265728</code>。本頁採用瀏覽器原生 <code>BigInt</code> 即時運算，完全離線且不失真。</p>
+        <div class="lgt-tool-table-wrap">
+            <table class="lgt-tool-table">
+                <thead>
+                    <tr><th>方向</th><th>計算公式</th><th>常見對應位置</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>64 位 → 32 位</td><td><code>SteamID64 - 76561197960265728</code></td><td>Steam <code>userdata/&lt;AccountID&gt;</code>、Dota 2 好友碼</td></tr>
+                    <tr><td>32 位 → 64 位</td><td><code>SteamID32 + 76561197960265728</code></td><td><code>steamcommunity.com/profiles/&lt;SteamID64&gt;</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <h3>常見問題 FAQ</h3>
+        <div class="lgt-tool-faq-list">
+            <div class="lgt-tool-faq-item">
+                <strong>需要同時查 SteamID3、Legacy ID 或 FiveM Hex？</strong>
+                <p>請前往完整版 <a href="steamid_zh.html">SteamID 查詢與多格式轉換工具</a>，並可搭配 <a href="../guides/what-is-steamid_zh.html">什麼是 SteamID 指南</a> 與 <a href="appid-lookup_zh.html">Steam AppID 查詢工具</a> 使用。</p>
+            </div>
+        </div>
+    </section>
 </div>
 
 <script>
@@ -218,6 +259,6 @@
     }
 </script>
 
-    <script src="../script.js?v=20261220-polish"></script>
+    <script defer src="../script.js?v=20261220-perf"></script>
 </body>
 </html>

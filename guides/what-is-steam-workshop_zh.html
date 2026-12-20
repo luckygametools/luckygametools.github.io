@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="lgt-duel-visual">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>什麼是 Steam 創意工坊（Workshop）？Mod 下載路徑與備份指南 - LuckyGameTools 資料庫</title>
+    <meta name="description" content="完整說明 Steam 創意工坊（Steam Workshop）運作方式、本機 Mod 檔案存放路徑（workshop/content/AppID）、Mod 更新失敗排查與手動備份方法。">
+    <meta name="keywords" content="Steam創意工坊,Steam Workshop,Workshop下載路徑,Steam Mod位置,Mod備份,appworkshop,LuckyGameTools">
+    <!-- SEO metadata -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="LuckyGameTools">
+    <link rel="canonical" href="https://luckygametools.github.io/guides/what-is-steam-workshop_zh.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://luckygametools.github.io/guides/what-is-steam-workshop_zh.html">
+    <link rel="alternate" hreflang="en" href="https://luckygametools.github.io/guides/what-is-steam-workshop_en.html">
+    <link rel="alternate" hreflang="x-default" href="https://luckygametools.github.io/guides/what-is-steam-workshop_en.html">
+    <meta property="og:site_name" content="LuckyGameTools">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="什麼是 Steam 創意工坊（Workshop）？Mod 下載路徑與備份指南">
+    <meta property="og:description" content="了解 Steam 創意工坊原理、Mod 本機資料夾路徑（workshop/content/AppID）與安全備份步驟。">
+    <meta property="og:url" content="https://luckygametools.github.io/guides/what-is-steam-workshop_zh.html">
+    <meta property="og:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="什麼是 Steam 創意工坊（Workshop）？Mod 下載路徑與備份指南">
+    <meta name="twitter:description" content="了解 Steam 創意工坊原理、Mod 本機資料夾路徑與安全備份步驟。">
+    <meta name="twitter:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "headline": "什麼是 Steam 創意工坊（Workshop）？Mod 下載路徑與備份指南",
+      "description": "說明 Steam 創意工坊本機資料夾結構、Mod 備份方式與訂閱後沒下載的常見排查。",
+      "url": "https://luckygametools.github.io/guides/what-is-steam-workshop_zh.html",
+      "inLanguage": "zh-Hant",
+      "image": "https://luckygametools.github.io/assets/og-cover.jpg",
+      "author": { "@type": "Organization", "name": "LuckyGameTools", "url": "https://luckygametools.github.io/" },
+      "publisher": { "@type": "Organization", "name": "LuckyGameTools", "url": "https://luckygametools.github.io/", "logo": { "@type": "ImageObject", "url": "https://luckygametools.github.io/site-icon.svg" } },
+      "isPartOf": { "@type": "WebSite", "name": "LuckyGameTools", "url": "https://luckygametools.github.io/" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://luckygametools.github.io/README_zh.html" },
+        { "@type": "ListItem", "position": 2, "name": "資料庫", "item": "https://luckygametools.github.io/guides/index_zh.html" },
+        { "@type": "ListItem", "position": 3, "name": "什麼是 Steam 創意工坊？", "item": "https://luckygametools.github.io/guides/what-is-steam-workshop_zh.html" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Steam 創意工坊下載的 Mod 存在電腦哪裡？",
+          "acceptedAnswer": { "@type": "Answer", "text": "預設位於 Steam 安裝目錄的 steamapps/workshop/content/<遊戲AppID>/<ModID>/ 資料夾中，對應的索引檔為 steamapps/workshop/appworkshop_<AppID>.acf。" }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼訂閱了創意工坊 Mod 卻沒有開始下載？",
+          "acceptedAnswer": { "@type": "Answer", "text": "常見原因包括 Steam 下載快取異常、遊戲正在執行中導致佇列暫停，或磁碟剩餘空間不足。可先關閉遊戲、清理 Steam 下載快取後重啟客戶端。" }
+        }
+      ]
+    }
+    </script>
+    <!-- /SEO metadata -->
+    <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+    <meta name="theme-color" content="#1b2838">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../styles.min.css?v=20261220-perf">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+    <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+    <link rel="dns-prefetch" href="https://tpc.googlesyndication.com">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7261994485465423" crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9897WHQ9FH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9897WHQ9FH');
+    </script>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="../index.html" class="navbar-brand">
+            <div class="logo-icon"></div>
+            <span>LuckyGameTools</span>
+        </a>
+        <button class="navbar-toggle" aria-expanded="false" id="navbarToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="../README_zh.html" class="nav-link">首頁</a></li>
+                <li class="nav-item"><a href="../README_zh.html#download-section" class="nav-link">下載</a></li>
+                <li class="nav-item"><a href="../qa_zh.html" class="nav-link">常見問題</a></li>
+                <li class="nav-item"><a href="index_zh.html" class="nav-link active">資料庫</a></li>
+                <li class="nav-item"><a href="../patches_zh.html" class="nav-link">補丁插件</a></li>
+                <li class="nav-item"><a href="../game_update_zh.html" class="nav-link">遊戲庫</a></li>
+                <li class="nav-item"><a href="../tools/index_zh.html" class="nav-link">工具箱</a></li>
+                <li class="nav-item"><a href="../devLog.html" class="nav-link">開發日誌</a></li>
+                <li class="nav-item"><a href="../README_zh.html#sponsor" class="nav-link">贊助</a></li>
+                <li class="nav-item language-switch-item"><a href="what-is-steam-workshop_en.html" class="lang-toggle language-switch-toggle active" title="Switch language" aria-label="Switch to English"><span class="lang-toggle-slider"></span><span class="lang-toggle-option en">EN</span><span class="lang-toggle-option zh">中</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="twp"></div>
+    <div class="container content main-content">
+        <header class="header">
+            <div class="badge">資料庫</div>
+            <h1 class="logo"><a href="what-is-steam-workshop_zh.html" class="no-underline">什麼是 Steam 創意工坊（Workshop）？</a></h1>
+            <p class="subtitle">快速找到本機 Mod 檔案路徑、安全備份心愛模組並排查訂閱無法下載問題</p>
+        </header>
+
+        <section class="section">
+            <h2><span class="lgt-icon icon-workshop" aria-hidden="true"></span> 創意工坊的核心概念</h2>
+            <p><strong>Steam 創意工坊（Steam Workshop）</strong>是 Steam 內建的官方模組（Mod）、地圖、漢化包與外觀分享平台。玩家只要在社群頁面點擊「訂閱」，Steam 客戶端就會自動把檔案下載到指定資料夾，並在作者更新時自動同步。</p>
+        </section>
+
+        <section class="section">
+            <h2><span class="lgt-icon icon-hash" aria-hidden="true"></span> 本機 Mod 檔案存放路徑對照</h2>
+            <p>所有創意工坊 Mod 都依照「<strong>遊戲 AppID → Mod 項目 ID</strong>」兩層數字目錄管理（不知道遊戲 AppID 可先用 <a href="../tools/appid-lookup_zh.html">Steam AppID 查詢工具</a>）：</p>
+            <div class="lgt-tool-table-wrap">
+                <table class="lgt-tool-table">
+                    <thead>
+                        <tr><th>項目</th><th>本機路徑結構</th><th>說明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Mod 實際檔案</td><td><code>.../steamapps/workshop/content/&lt;AppID&gt;/&lt;ModID&gt;/</code></td><td>每個子資料夾對應一個訂閱的 Mod</td></tr>
+                        <tr><td>Workshop 清單索引</td><td><code>.../steamapps/workshop/appworkshop_&lt;AppID&gt;.acf</code></td><td>記錄已訂閱版本與更新時間戳</td></tr>
+                        <tr><td>下載暫存區</td><td><code>.../steamapps/workshop/downloads/&lt;AppID&gt;/</code></td><td>下載中斷時可能殘留暫存檔</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="lgt-icon icon-shield" aria-hidden="true"></span> 如何備份 Mod 與排查下載失敗</h2>
+            <ul class="feature-detail-list">
+                <li><strong>防止作者下架或改版壞檔</strong>：直接將 <code>workshop/content/&lt;AppID&gt;/&lt;ModID&gt;</code> 整個資料夾複製到遊戲本體的本地 <code>Mods</code> 目錄（視遊戲而定）或額外硬碟備份。</li>
+                <li><strong>訂閱後卡在 0% 不下載</strong>：先確認遊戲已完全關閉，進入 Steam「設定 → 下載 → 清除下載快取」，重新登入後再切換一次「取消訂閱 → 重新訂閱」。</li>
+                <li><strong>進階工具入口</strong>：若想查看 LuckyGameTools 的創意工坊輔助功能，請參閱 <a href="../features/workshop-tools_zh.html">創意工坊工具專題</a>。</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>© 2024-2026 LuckyGameTools</p>
+            <p><a href="index_zh.html">返回資料庫</a> · <a href="../tools/appid-lookup_zh.html">AppID 查詢</a> · <a href="../README_zh.html">返回首頁</a></p>
+            <div class="lgt-footer-legal"><a href="../privacy_zh.html">隱私權政策與免責聲明</a> · <a href="../privacy_en.html">Privacy Policy</a></div>
+        </footer>
+    </div>
+
+    <script defer src="../twallpaper.js"></script>
+    <script defer src="../script.js?v=20261220-perf"></script>
+</body>
+</html>

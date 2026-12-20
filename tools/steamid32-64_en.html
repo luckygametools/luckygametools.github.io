@@ -50,13 +50,31 @@
       "browserRequirements": "Requires JavaScript"
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the formula to convert SteamID64 to SteamID32 (AccountID)?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Subtract the constant 76561197960265728 from SteamID64 to get the 32-bit AccountID (Dota 2 ID), or add 76561197960265728 to AccountID to obtain SteamID64." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does this converter use JavaScript BigInt?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A 17-digit SteamID64 exceeds JavaScript's standard Number safe integer limit (2^53 - 1). BigInt ensures exact 64-bit math with zero rounding errors." }
+        }
+      ]
+    }
+    </script>
     <!-- /SEO metadata -->
 
     
     <meta name="theme-color" content="#1b2838">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../styles.css?v=20261220-polish">
+    <link rel="stylesheet" href="../styles.min.css?v=20261220-perf">
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
     <link rel="dns-prefetch" href="https://tpc.googlesyndication.com">
@@ -175,6 +193,29 @@
     <div class="footer">
         Uses BigInt to keep 64-bit precision accurate.
     </div>
+
+    <section class="lgt-tool-seo-guide">
+        <h2>SteamID64 &amp; SteamID32 Conversion Formula</h2>
+        <p>Every 17-digit <strong>SteamID64</strong> (e.g. <code>76561198099466387</code>) and 32-bit <strong>AccountID / Dota 2 ID</strong> (e.g. <code>139200659</code>) are separated by the exact Steam base constant <code>76561197960265728</code>. All calculations run offline in your browser with <code>BigInt</code> precision.</p>
+        <div class="lgt-tool-table-wrap">
+            <table class="lgt-tool-table">
+                <thead>
+                    <tr><th>Direction</th><th>Formula</th><th>Where It Appears</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>64-bit → 32-bit</td><td><code>SteamID64 - 76561197960265728</code></td><td>Local <code>Steam/userdata/&lt;AccountID&gt;</code>, Dota 2 Friend ID</td></tr>
+                    <tr><td>32-bit → 64-bit</td><td><code>SteamID32 + 76561197960265728</code></td><td><code>steamcommunity.com/profiles/&lt;SteamID64&gt;</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <h3>Frequently Asked Questions</h3>
+        <div class="lgt-tool-faq-list">
+            <div class="lgt-tool-faq-item">
+                <strong>Need SteamID3, Legacy ID, or FiveM Hex as well?</strong>
+                <p>Open our full <a href="steamid_en.html">SteamID Lookup &amp; Converter</a>, read <a href="../guides/what-is-steamid_en.html">What Is a SteamID?</a>, or search game IDs with our <a href="appid-lookup_en.html">Steam AppID Finder</a>.</p>
+            </div>
+        </div>
+    </section>
 </div>
 
 <script>
@@ -217,6 +258,6 @@
     }
 </script>
 
-    <script src="../script.js?v=20261220-polish"></script>
+    <script defer src="../script.js?v=20261220-perf"></script>
 </body>
 </html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en-US" class="lgt-duel-visual">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam AppID Finder &amp; Lookup Tool - Search Any Game AppID | LuckyGameTools</title>
+    <meta name="description" content="Free client-side Steam AppID finder and lookup tool. Search by game name, alias, or numeric AppID to copy the Steam AppID and jump to Steam Store or SteamDB.">
+    <meta name="keywords" content="Steam AppID finder,Steam AppID lookup,find Steam AppID,Steam game ID,SteamDB lookup,LuckyGameTools">
+    <!-- SEO metadata -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="LuckyGameTools">
+    <link rel="canonical" href="https://luckygametools.github.io/tools/appid-lookup_en.html">
+    <link rel="alternate" hreflang="en" href="https://luckygametools.github.io/tools/appid-lookup_en.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://luckygametools.github.io/tools/appid-lookup_zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://luckygametools.github.io/tools/appid-lookup_en.html">
+    <meta property="og:site_name" content="LuckyGameTools">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Steam AppID Finder &amp; Lookup Tool - LuckyGameTools">
+    <meta property="og:description" content="Search by English or Chinese game title, alias, or numeric ID to instantly find any Steam AppID with Steam Store and SteamDB links.">
+    <meta property="og:url" content="https://luckygametools.github.io/tools/appid-lookup_en.html">
+    <meta property="og:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Steam AppID Finder &amp; Lookup Tool - LuckyGameTools">
+    <meta name="twitter:description" content="Search by game title, alias, or numeric ID to instantly find any Steam AppID with Steam Store and SteamDB links.">
+    <meta name="twitter:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Steam AppID Finder & Lookup Tool",
+      "url": "https://luckygametools.github.io/tools/appid-lookup_en.html",
+      "description": "Free client-side Steam AppID finder and lookup tool supporting multilingual game titles and aliases.",
+      "inLanguage": "en",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "LuckyGameTools",
+        "url": "https://luckygametools.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LuckyGameTools",
+        "url": "https://luckygametools.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://luckygametools.github.io/site-icon.svg"
+        }
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://luckygametools.github.io/README_en.html" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://luckygametools.github.io/tools/index_en.html" },
+        { "@type": "ListItem", "position": 3, "name": "Steam AppID Finder", "item": "https://luckygametools.github.io/tools/appid-lookup_en.html" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a Steam AppID?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Steam AppID is the unique numeric identifier Valve assigns to every game, DLC, demo, soundtrack, or dedicated server on Steam (for example, 730 for Counter-Strike 2 and 480 for SpaceWar)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find a Steam game's AppID?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Type the game's English or localized title into the search box above to instantly retrieve its Steam AppID, copy it with one click, and open its official Steam Store or SteamDB page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this Steam AppID finder require logging into Steam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This tool runs 100% in your browser against a static multilingual index and requires no Steam login or account credentials."
+          }
+        }
+      ]
+    }
+    </script>
+    <!-- /SEO metadata -->
+    <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+    <meta name="theme-color" content="#1b2838">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../styles.min.css?v=20261220-perf">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+    <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+    <link rel="dns-prefetch" href="https://tpc.googlesyndication.com">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7261994485465423" crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9897WHQ9FH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9897WHQ9FH');
+    </script>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="../index.html" class="navbar-brand">
+            <div class="logo-icon"></div>
+            <span>LuckyGameTools</span>
+        </a>
+        <button class="navbar-toggle" aria-expanded="false" id="navbarToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="../README_en.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="../README_en.html#download-section" class="nav-link">Download</a></li>
+                <li class="nav-item"><a href="../qa_en.html" class="nav-link">FAQ</a></li>
+                <li class="nav-item"><a href="../guides/index_en.html" class="nav-link">Guides</a></li>
+                <li class="nav-item"><a href="../patches_en.html" class="nav-link">Patches</a></li>
+                <li class="nav-item"><a href="../game_update_en.html" class="nav-link">Games</a></li>
+                <li class="nav-item"><a href="index_en.html" class="nav-link active">Tools</a></li>
+                <li class="nav-item"><a href="../devLog.html" class="nav-link">DevLog</a></li>
+                <li class="nav-item"><a href="../README_en.html#sponsor" class="nav-link">Donate</a></li>
+                <li class="nav-item language-switch-item"><a href="appid-lookup_zh.html" class="lang-toggle language-switch-toggle" title="Switch language" aria-label="切換到中文"><span class="lang-toggle-slider"></span><span class="lang-toggle-option en">EN</span><span class="lang-toggle-option zh">中</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="twp"></div>
+    <div class="container content main-content">
+        <header class="header">
+            <div class="badge">Client-Side Utility</div>
+            <h1 class="logo"><a href="appid-lookup_en.html" class="no-underline">Steam AppID Finder</a></h1>
+            <p class="subtitle">Search by game title, alias, or numeric AppID to copy the Steam AppID and jump to Steam Store or SteamDB</p>
+        </header>
+
+        <section class="section">
+            <h2><span class="lgt-icon icon-hash" aria-hidden="true"></span> Instant Steam AppID Lookup (29-Language Alias Corpus)</h2>
+            <form class="lgt-appid-search-box" id="appidLookupForm">
+                <input type="search" id="appidLookupInput" autocomplete="off" placeholder="Enter any game title, alias, or AppID (e.g., Elden Ring, エルデンリング, GTA, 1245620)..." aria-label="Search game title or AppID">
+                <select id="appidLangSelect" aria-label="Select search language scope" style="padding:12px 14px;border-radius:8px;border:1px solid rgba(102,192,244,0.35);background:rgba(16,26,38,0.92);color:#fff;font-size:0.94rem;">
+                    <option value="smart">Smart Multilingual (EN/ZH → Auto All 29)</option>
+                    <option value="all">All 29 Steam Languages (Full Corpus)</option>
+                </select>
+                <button type="submit" id="appidLookupBtn">Find AppID</button>
+            </form>
+            <div class="lgt-appid-status" id="appidLookupStatus" role="status" aria-live="polite">Supports all 29 Steam languages, community aliases &amp; numeric AppIDs (press Enter for full 29-language search)</div>
+            <div class="lgt-appid-results" id="appidLookupResults"></div>
+        </section>
+
+        <section class="lgt-tool-seo-guide">
+            <h2>What Is a Steam AppID and Where Is It Used?</h2>
+            <p>A <strong>Steam AppID</strong> is the unique numeric identifier used across Steam to identify games, DLC packages, soundtracks, demos, and dedicated servers. You will commonly need an AppID when locating local Steam Workshop mod folders, backing up save data, inspecting <code>appmanifest_*.acf</code> files, or checking build history on SteamDB.</p>
+            <div class="lgt-tool-table-wrap">
+                <table class="lgt-tool-table">
+                    <thead>
+                        <tr>
+                            <th>Common Use Case</th>
+                            <th>URL or Local Folder Pattern</th>
+                            <th>Example (AppID 730)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Official Steam Store URL</td>
+                            <td><code>store.steampowered.com/app/&lt;AppID&gt;/</code></td>
+                            <td><code>store.steampowered.com/app/730/</code></td>
+                        </tr>
+                        <tr>
+                            <td>SteamDB Patch &amp; Depot Info</td>
+                            <td><code>steamdb.info/app/&lt;AppID&gt;/</code></td>
+                            <td><code>steamdb.info/app/730/</code></td>
+                        </tr>
+                        <tr>
+                            <td>Local Steam Manifest File</td>
+                            <td><code>steamapps/appmanifest_&lt;AppID&gt;.acf</code></td>
+                            <td><code>appmanifest_730.acf</code></td>
+                        </tr>
+                        <tr>
+                            <td>Steam Workshop Mod Folder</td>
+                            <td><code>steamapps/workshop/content/&lt;AppID&gt;/</code></td>
+                            <td><code>workshop/content/730/</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>Frequently Asked Questions</h3>
+            <div class="lgt-tool-faq-list">
+                <div class="lgt-tool-faq-item">
+                    <strong>Q1: Why do multiple AppIDs show up for the same franchise?</strong>
+                    <p>Steam assigns separate AppIDs to the base game, demos, playtests, soundtracks, and standalone expansions. Click the Steam Store link on any result card to confirm you have the main game AppID.</p>
+                </div>
+                <div class="lgt-tool-faq-item">
+                    <strong>Q2: Can I reverse-lookup a numeric AppID?</strong>
+                    <p>Yes. Paste any numeric AppID (such as <code>1245620</code> or <code>2358720</code>) into the search box above to find its title and open its Steam Store or SteamDB page directly.</p>
+                </div>
+                <div class="lgt-tool-faq-item">
+                    <strong>Q3: How is an AppID different from a SteamID?</strong>
+                    <p>An AppID identifies a game or application, while a SteamID identifies a user account. To look up or convert your account ID, open our <a href="steamid_en.html">SteamID Lookup Tool</a> or read <a href="../guides/what-is-steam-appid_en.html">What Is a Steam AppID</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2024-2026 LuckyGameTools</p>
+            <p><a href="index_en.html">Back to Tools</a> · <a href="../guides/what-is-steam-appid_en.html">What Is an AppID</a> · <a href="../README_en.html">Home</a></p>
+            <div class="lgt-footer-legal"><a href="../privacy_en.html">Privacy Policy &amp; Disclaimer</a> · <a href="../privacy_zh.html">隱私權政策</a></div>
+        </footer>
+    </div>
+
+    <script defer src="../twallpaper.js"></script>
+    <script defer src="../script.js?v=20261220-perf"></script>
+    <script>
+    (function() {
+      const baseDir = "../data/steam-game-aliases/";
+      const primaryLangs = ["english", "tchinese", "schinese"];
+      const form = document.getElementById("appidLookupForm");
+      const input = document.getElementById("appidLookupInput");
+      const langSelect = document.getElementById("appidLangSelect");
+      const statusEl = document.getElementById("appidLookupStatus");
+      const resultsEl = document.getElementById("appidLookupResults");
+
+      const langLabels = Object.create(null);
+      const searchCache = Object.create(null);
+      let primaryPromise = null;
+      let fullPromise = null;
+      let detailsPromise = null;
+      let debounceTimer = 0;
+      let requestSeq = 0;
+
+      function normalizeQuery(v) {
+        return String(v || "").trim().toLowerCase().replace(/\s+/g, " ");
+      }
+      function compactKey(v) {
+        return normalizeQuery(v).replace(/[\s\-_:：·•.,!?'’"()\[\]（）【】]/g, "");
+      }
+      function fetchJson(url) {
+        return fetch(url, { cache: "force-cache" }).then(r => {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        });
+      }
+
+      fetchJson(baseDir + "manifest.json").then(manifest => {
+        if (!manifest || !Array.isArray(manifest.languages)) return;
+        manifest.languages.forEach(lang => {
+          langLabels[lang.key] = lang.native_name || lang.key;
+          const opt = document.createElement("option");
+          opt.value = lang.key;
+          opt.textContent = `${lang.native_name || lang.key} (${lang.key})`;
+          langSelect.appendChild(opt);
+        });
+        statusEl.textContent = `Connected to ${manifest.app_count.toLocaleString()} Steam apps across ${manifest.language_count} languages (titles, aliases & numeric AppIDs)`;
+      }).catch(() => {});
+
+      function loadGameDetails() {
+        if (!detailsPromise) {
+          detailsPromise = Promise.all(
+            primaryLangs.map(k => fetchJson(`${baseDir}by-language/${k}.json`).catch(() => null))
+          ).then(payloads => {
+            const map = Object.create(null);
+            payloads.forEach(p => {
+              if (!p || !p.apps) return;
+              Object.keys(p.apps).forEach(id => {
+                const rec = p.apps[id];
+                const title = String((rec && rec.official) || (rec && Array.isArray(rec.aliases) && rec.aliases[0]) || "").trim();
+                if (!title) return;
+                if (!map[id] || (map[id] === id && title !== id)) {
+                  map[id] = title;
+                }
+              });
+            });
+            return map;
+          });
+        }
+        return detailsPromise;
+      }
+
+      function mergePayloads(payloads) {
+        const merged = Object.create(null);
+        payloads.forEach(p => {
+          const entries = p && p.entries ? p.entries : {};
+          Object.keys(entries).forEach(key => {
+            const arr = Array.isArray(entries[key]) ? entries[key] : [];
+            merged[key] = merged[key] ? merged[key].concat(arr) : arr.slice();
+          });
+        });
+        return merged;
+      }
+
+      function loadEntriesForScope(scope) {
+        if (scope === "all") {
+          if (!fullPromise) {
+            fullPromise = fetchJson(`${baseDir}search/all.json`).then(p => (p && p.entries) ? p.entries : {});
+          }
+          return fullPromise;
+        }
+        if (scope === "smart") {
+          if (!primaryPromise) {
+            primaryPromise = Promise.all(
+              primaryLangs.map(k => fetchJson(`${baseDir}search/by-language/${k}.json`).catch(() => null))
+            ).then(mergePayloads);
+          }
+          return primaryPromise;
+        }
+        if (!searchCache[scope]) {
+          searchCache[scope] = fetchJson(`${baseDir}search/by-language/${scope}.json`).then(p => (p && p.entries) ? p.entries : {});
+        }
+        return searchCache[scope];
+      }
+
+      function searchEntries(entries, rawQuery, detailsMap) {
+        const q = normalizeQuery(rawQuery);
+        const qCompact = compactKey(rawQuery);
+        const byApp = new Map();
+
+        function recordHit(entry, score, matchedName) {
+          const appid = String(entry.appid || "").trim();
+          if (!appid) return;
+          const langKey = String(entry.language_key || entry.steam_language || "").toLowerCase();
+          const langRank = primaryLangs.indexOf(langKey);
+          const bonus = langRank >= 0 ? (3 - langRank) * 2 : 0;
+          const totalScore = score + bonus;
+          const prev = byApp.get(appid);
+          if (!prev || totalScore > prev.score) {
+            byApp.set(appid, {
+              appid,
+              title: detailsMap[appid] || matchedName || `Steam App #${appid}`,
+              matchedName: matchedName || detailsMap[appid] || appid,
+              langKey,
+              score: totalScore
+            });
+          }
+        }
+
+        if (/^\d{2,9}$/.test(q) && detailsMap[q]) {
+          recordHit({ appid: q, language_key: "english" }, 1000, detailsMap[q]);
+        }
+
+        const keys = Object.keys(entries);
+        for (let i = 0; i < keys.length; i++) {
+          const key = keys[i];
+          let score = 0;
+          if (key === q) {
+            score = 900;
+          } else if (key.startsWith(q)) {
+            score = 700 - Math.min(200, key.length - q.length);
+          } else if (key.includes(q)) {
+            score = 450 - Math.min(180, key.length - q.length);
+          } else if (qCompact.length >= 2) {
+            const kc = compactKey(key);
+            if (kc === qCompact) score = 850;
+            else if (kc.startsWith(qCompact)) score = 620;
+            else if (kc.includes(qCompact)) score = 380;
+          }
+          if (!score) continue;
+          const list = entries[key];
+          if (!Array.isArray(list)) continue;
+          for (let j = 0; j < list.length; j++) {
+            recordHit(list[j], score, list[j].name || key);
+          }
+        }
+
+        return Array.from(byApp.values())
+          .sort((a, b) => b.score - a.score || Number(a.appid) - Number(b.appid))
+          .slice(0, 30);
+      }
+
+      function renderResults(items, rawQuery, scopeLabel) {
+        resultsEl.replaceChildren();
+        if (!items.length) {
+          if (/^\d{2,9}$/.test(rawQuery)) {
+            items = [{ appid: rawQuery, title: `Steam App #${rawQuery}`, matchedName: rawQuery, langKey: "" }];
+          } else {
+            statusEl.textContent = `No matches for "${rawQuery}" in ${scopeLabel}. Try "All 29 Steam Languages" or enter the numeric AppID.`;
+            return;
+          }
+        }
+        statusEl.textContent = `Showing ${items.length} closest match(es) in ${scopeLabel}`;
+        const frag = document.createDocumentFragment();
+        items.forEach(item => {
+          const card = document.createElement("article");
+          card.className = "lgt-appid-card";
+
+          const top = document.createElement("div");
+          top.className = "lgt-appid-card-top";
+
+          const img = document.createElement("img");
+          img.width = 184;
+          img.height = 69;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.alt = item.title;
+          img.src = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${item.appid}/capsule_184x69.jpg`;
+          img.onerror = function() { this.style.display = "none"; };
+
+          const info = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "lgt-appid-card-title";
+          title.textContent = item.title;
+
+          const meta = document.createElement("div");
+          meta.className = "lgt-appid-card-meta";
+          const langLabel = item.langKey ? (langLabels[item.langKey] || item.langKey) : "";
+          meta.textContent = langLabel && item.matchedName && item.matchedName !== item.title
+            ? `AppID: ${item.appid} · Match: ${item.matchedName} (${langLabel})`
+            : (langLabel ? `AppID: ${item.appid} · ${langLabel}` : `AppID: ${item.appid}`);
+
+          info.appendChild(title);
+          info.appendChild(meta);
+          top.appendChild(img);
+          top.appendChild(info);
+
+          const actions = document.createElement("div");
+          actions.className = "lgt-appid-card-actions";
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "lgt-appid-btn";
+          copyBtn.textContent = "Copy AppID";
+          copyBtn.addEventListener("click", () => {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(item.appid).then(() => {
+                copyBtn.textContent = "Copied!";
+                setTimeout(() => { copyBtn.textContent = "Copy AppID"; }, 1600);
+              });
+            }
+          });
+
+          const storeLink = document.createElement("a");
+          storeLink.className = "lgt-appid-btn";
+          storeLink.href = `https://store.steampowered.com/app/${item.appid}/`;
+          storeLink.target = "_blank";
+          storeLink.rel = "noopener noreferrer";
+          storeLink.textContent = "Steam Store";
+
+          const dbLink = document.createElement("a");
+          dbLink.className = "lgt-appid-btn";
+          dbLink.href = `https://steamdb.info/app/${item.appid}/`;
+          dbLink.target = "_blank";
+          dbLink.rel = "noopener noreferrer";
+          dbLink.textContent = "SteamDB";
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(storeLink);
+          actions.appendChild(dbLink);
+
+          card.appendChild(top);
+          card.appendChild(actions);
+          frag.appendChild(card);
+        });
+        resultsEl.appendChild(frag);
+      }
+
+      async function doSearch(forceFull) {
+        const raw = (input.value || "").trim();
+        if (raw.length < 2) {
+          resultsEl.replaceChildren();
+          statusEl.textContent = "Please enter at least 2 characters or a numeric AppID.";
+          return;
+        }
+        const seq = ++requestSeq;
+        const selected = langSelect.value;
+        const useFullDirectly = selected === "all" || (selected === "smart" && forceFull);
+
+        try {
+          statusEl.textContent = useFullDirectly
+            ? "Loading full 29-language Steam alias corpus (first load takes 2-3s)..."
+            : "Searching Steam alias index...";
+          const [entries, detailsMap] = await Promise.all([
+            loadEntriesForScope(useFullDirectly ? "all" : selected),
+            loadGameDetails()
+          ]);
+          if (seq !== requestSeq) return;
+
+          let results = searchEntries(entries, raw, detailsMap);
+          let scopeLabel = useFullDirectly
+            ? "All 29 Languages"
+            : (selected === "smart" ? "EN/ZH Primary Index" : (langLabels[selected] || selected));
+
+          if (selected === "smart" && !useFullDirectly && results.length < 6) {
+            renderResults(results, raw, scopeLabel);
+            statusEl.textContent = `Found ${results.length} primary match(es), expanding across all 29 languages...`;
+            const fullEntries = await loadEntriesForScope("all");
+            if (seq !== requestSeq) return;
+            results = searchEntries(fullEntries, raw, detailsMap);
+            scopeLabel = "All 29 Languages";
+          }
+
+          renderResults(results, raw, scopeLabel);
+        } catch (err) {
+          if (seq !== requestSeq) return;
+          statusEl.textContent = "Failed to load alias index. Please check your connection and try again.";
+        }
+      }
+
+      form.addEventListener("submit", e => { e.preventDefault(); clearTimeout(debounceTimer); doSearch(true); });
+      langSelect.addEventListener("change", () => { if ((input.value || "").trim().length >= 2) doSearch(false); });
+      input.addEventListener("input", () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => doSearch(false), 280);
+      });
+    })();
+    </script>
+</body>
+</html>

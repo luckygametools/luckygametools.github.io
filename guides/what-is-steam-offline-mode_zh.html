@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="lgt-duel-visual">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>什麼是 Steam 離線模式？正確設定步驟、雲端存檔與失效排查 - LuckyGameTools 資料庫</title>
+    <meta name="description" content="完整說明 Steam 離線模式（Offline Mode）正確啟用順序、單機遊戲離線啟動條件、雲端存檔同步注意事項，以及離線模式無法啟動遊戲的常見排查。">
+    <meta name="keywords" content="Steam離線模式,Steam Offline Mode,Steam離線玩單機,Steam無法離線啟動,Steam雲端存檔,LuckyGameTools">
+    <!-- SEO metadata -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="LuckyGameTools">
+    <link rel="canonical" href="https://luckygametools.github.io/guides/what-is-steam-offline-mode_zh.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://luckygametools.github.io/guides/what-is-steam-offline-mode_zh.html">
+    <link rel="alternate" hreflang="en" href="https://luckygametools.github.io/guides/what-is-steam-offline-mode_en.html">
+    <link rel="alternate" hreflang="x-default" href="https://luckygametools.github.io/guides/what-is-steam-offline-mode_en.html">
+    <meta property="og:site_name" content="LuckyGameTools">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="什麼是 Steam 離線模式？設定步驟與常見失效排查">
+    <meta property="og:description" content="學會正確切換 Steam 離線模式、避免更新打斷進度，並排查離線啟動失敗與雲端存檔衝突。">
+    <meta property="og:url" content="https://luckygametools.github.io/guides/what-is-steam-offline-mode_zh.html">
+    <meta property="og:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="什麼是 Steam 離線模式？設定步驟與常見失效排查">
+    <meta name="twitter:description" content="學會正確切換 Steam 離線模式、避免更新打斷進度，並排查離線啟動失敗與雲端存檔衝突。">
+    <meta name="twitter:image" content="https://luckygametools.github.io/assets/og-cover.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "headline": "什麼是 Steam 離線模式？正確設定步驟、雲端存檔與失效排查",
+      "description": "說明 Steam 離線模式啟用順序、單機遊戲離線驗證條件與常見啟動失敗排查。",
+      "url": "https://luckygametools.github.io/guides/what-is-steam-offline-mode_zh.html",
+      "inLanguage": "zh-Hant",
+      "image": "https://luckygametools.github.io/assets/og-cover.jpg",
+      "author": { "@type": "Organization", "name": "LuckyGameTools", "url": "https://luckygametools.github.io/" },
+      "publisher": { "@type": "Organization", "name": "LuckyGameTools", "url": "https://luckygametools.github.io/", "logo": { "@type": "ImageObject", "url": "https://luckygametools.github.io/site-icon.svg" } },
+      "isPartOf": { "@type": "WebSite", "name": "LuckyGameTools", "url": "https://luckygametools.github.io/" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://luckygametools.github.io/README_zh.html" },
+        { "@type": "ListItem", "position": 2, "name": "資料庫", "item": "https://luckygametools.github.io/guides/index_zh.html" },
+        { "@type": "ListItem", "position": 3, "name": "什麼是 Steam 離線模式？", "item": "https://luckygametools.github.io/guides/what-is-steam-offline-mode_zh.html" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "為什麼切換 Steam 離線模式後遊戲還是打不開？",
+          "acceptedAnswer": { "@type": "Answer", "text": "最常見原因是新安裝的遊戲尚未在「上線狀態」至少啟動過一次完成初始化，或是該遊戲內建 Denuvo／第三方平台驗證，需要定期連網刷新授權票證。" }
+        },
+        {
+          "@type": "Question",
+          "name": "在離線模式下遊玩會遺失遊戲存檔嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不會，進度會儲存在本機硬碟。但日後重新連上網路時若出現 Steam 雲端衝突視窗，請務必選擇「將本機檔案上傳至 Steam 雲端」，避免被舊的雲端存檔覆蓋。" }
+        }
+      ]
+    }
+    </script>
+    <!-- /SEO metadata -->
+    <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+    <meta name="theme-color" content="#1b2838">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../styles.min.css?v=20261220-perf">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+    <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+    <link rel="dns-prefetch" href="https://tpc.googlesyndication.com">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7261994485465423" crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9897WHQ9FH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9897WHQ9FH');
+    </script>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="../index.html" class="navbar-brand">
+            <div class="logo-icon"></div>
+            <span>LuckyGameTools</span>
+        </a>
+        <button class="navbar-toggle" aria-expanded="false" id="navbarToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="../README_zh.html" class="nav-link">首頁</a></li>
+                <li class="nav-item"><a href="../README_zh.html#download-section" class="nav-link">下載</a></li>
+                <li class="nav-item"><a href="../qa_zh.html" class="nav-link">常見問題</a></li>
+                <li class="nav-item"><a href="index_zh.html" class="nav-link active">資料庫</a></li>
+                <li class="nav-item"><a href="../patches_zh.html" class="nav-link">補丁插件</a></li>
+                <li class="nav-item"><a href="../game_update_zh.html" class="nav-link">遊戲庫</a></li>
+                <li class="nav-item"><a href="../tools/index_zh.html" class="nav-link">工具箱</a></li>
+                <li class="nav-item"><a href="../devLog.html" class="nav-link">開發日誌</a></li>
+                <li class="nav-item"><a href="../README_zh.html#sponsor" class="nav-link">贊助</a></li>
+                <li class="nav-item language-switch-item"><a href="what-is-steam-offline-mode_en.html" class="lang-toggle language-switch-toggle active" title="Switch language" aria-label="Switch to English"><span class="lang-toggle-slider"></span><span class="lang-toggle-option en">EN</span><span class="lang-toggle-option zh">中</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="twp"></div>
+    <div class="container content main-content">
+        <header class="header">
+            <div class="badge">資料庫</div>
+            <h1 class="logo"><a href="what-is-steam-offline-mode_zh.html" class="no-underline">什麼是 Steam 離線模式？</a></h1>
+            <p class="subtitle">正確啟用 Steam Offline Mode、保護本機存檔，並解決離線打不開遊戲的常見原因</p>
+        </header>
+
+        <section class="section">
+            <h2><span class="lgt-icon icon-star" aria-hidden="true"></span> 離線模式的用途</h2>
+            <p><strong>Steam 離線模式（Offline Mode）</strong>讓你在沒有網路連線的環境（例如搭飛機、攜帶 Steam Deck 外出）或不想被強制更新中斷時，依然可以啟動已經下載完成的單機遊戲。</p>
+        </section>
+
+        <section class="section">
+            <h2><span class="lgt-icon icon-steps" aria-hidden="true"></span> 正確啟用 4 步驟</h2>
+            <div class="steps">
+                <div class="step"><div class="step-number">1</div><div>在<strong>有網路的狀態</strong>登入 Steam，並勾選「記住我」讓本機保存登入憑證。</div></div>
+                <div class="step"><div class="step-number">2</div><div>確認想玩的遊戲皆已完成下載與更新，並先<strong>在線啟動一次</strong>至主選單再正常退出（完成首次授權與執行環境安裝）。</div></div>
+                <div class="step"><div class="step-number">3</div><div>點擊 Steam 左上角選單「Steam → 進入離線模式...」讓客戶端自動重啟。</div></div>
+                <div class="step"><div class="step-number">4</div><div>重啟後確認左上角顯示「離線模式」，即可無網路啟動單機遊戲。</div></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="lgt-icon icon-warning" aria-hidden="true"></span> 常見失效原因與注意事項</h2>
+            <ul class="feature-detail-list">
+                <li><strong>Denuvo 啟動票證過期或系統變更</strong>：含 Denuvo 保護的遊戲在 Windows 大更新、換硬體或票證過期後會要求重新上線驗證（詳見 <a href="what-is-denuvo_zh.html">什麼是 D加密遊戲</a>）。</li>
+                <li><strong>第三方啟動器限制</strong>：部分需要 EA App、Ubisoft Connect 或 Rockstar Launcher 的遊戲必須在該第三方客戶端也切換至離線狀態才能啟動。</li>
+                <li><strong>重新上線時的雲端存檔衝突</strong>：離線遊玩後切回上線模式，若跳出 Steam Cloud 衝突提示，請仔細核對時間戳並選擇<strong>保留較新的本機存檔</strong>。</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>© 2024-2026 LuckyGameTools</p>
+            <p><a href="index_zh.html">返回資料庫</a> · <a href="what-is-denuvo_zh.html">什麼是 Denuvo</a> · <a href="../README_zh.html">返回首頁</a></p>
+            <div class="lgt-footer-legal"><a href="../privacy_zh.html">隱私權政策與免責聲明</a> · <a href="../privacy_en.html">Privacy Policy</a></div>
+        </footer>
+    </div>
+
+    <script defer src="../twallpaper.js"></script>
+    <script defer src="../script.js?v=20261220-perf"></script>
+</body>
+</html>
