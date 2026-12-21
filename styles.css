@@ -3975,18 +3975,36 @@ td .lgt-icon {
   box-sizing: border-box;
 }
 
-.section p a:not([class]),
-.section li a:not([class]),
-.warning a:not([class]) {
+/* High-contrast readable links on dark surfaces (including headings, lists, warnings, and :visited) */
+.section a:not([class]),
+.section a:not([class]):link,
+.warning a:not([class]),
+.warning a:not([class]):link,
+.notice a:not([class]),
+.notice a:not([class]):link,
+.lgt-tool-seo-guide a:not([class]),
+.lgt-tool-seo-guide a:not([class]):link,
+footer a:not([class]),
+footer a:not([class]):link {
   color: #7dd3fc;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 
-.section p a:not([class]):hover,
-.section li a:not([class]):hover,
-.warning a:not([class]):hover {
-  color: #bae6fd;
+.section a:not([class]):visited,
+.warning a:not([class]):visited,
+.notice a:not([class]):visited,
+.lgt-tool-seo-guide a:not([class]):visited,
+footer a:not([class]):visited {
+  color: #a5f3fc;
+}
+
+.section a:not([class]):hover,
+.warning a:not([class]):hover,
+.notice a:not([class]):hover,
+.lgt-tool-seo-guide a:not([class]):hover,
+footer a:not([class]):hover {
+  color: #e0f2fe;
 }
 
 /* Internal discovery strip: boosts Pages/Session & Vignette ad transitions */
